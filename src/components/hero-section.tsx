@@ -57,6 +57,7 @@ export function HeroSection({
               <Button
                 variant="outline"
                 size="lg"
+                nativeButton={false}
                 render={<a href="#directions" />}
                 className="h-12 rounded-sm border-border bg-transparent px-6 text-xs font-medium tracking-[0.1em] text-foreground uppercase hover:border-brass/50 hover:bg-white/[0.03]"
               >

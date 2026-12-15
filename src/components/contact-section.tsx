@@ -229,6 +229,7 @@ export function ContactSection({
 
                 <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                   <Button
+                    nativeButton={false}
                     render={
                       <a
                         href={telegramShareHref}
