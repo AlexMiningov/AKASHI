@@ -26,6 +26,16 @@ npm run lint
 npm run build
 ```
 
+## Фотографии
+
+Портрет на первом экране — студийная фотография Андрея Акаши (`public/images/portrait.webp`).
+
+Аэрофото в разделе «Направления» (земля, поля, лес, рельеф) скачаны с Pexels и допускают коммерческое использование по [Pexels License](https://www.pexels.com/license/):
+
+- Tom Fisk — [Aerial view of agricultural fields and forests](https://www.pexels.com/photo/aerial-view-of-agricultural-fields-and-forests-18777925/)
+- Vladimir Srajber — [Aerial view of a farm with trees and fields](https://www.pexels.com/photo/an-aerial-view-of-a-farm-with-trees-and-fields-28352643/)
+- Vladimir Srajber — [Aerial view of forest and farmland in Croatia](https://www.pexels.com/photo/aerial-view-of-forest-and-farmland-in-croatia-31791606/)
+
 ## Настройка автоматической доставки заявок в Telegram (опционально)
 
 Чтобы заявки с встроенной формы приходили напрямую в Telegram, задайте переменные окружения:

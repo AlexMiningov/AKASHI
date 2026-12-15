@@ -287,6 +287,39 @@ export const RESULTS: ResultItem[] = [
   },
 ];
 
+export const LAND_PHOTOS = [
+  {
+    src: "/images/land-fields.webp",
+    width: 1600,
+    height: 1065,
+    alt: "Аэрофото полей и леса с высоты",
+    credit: "Tom Fisk",
+    source: "Pexels",
+    href: "https://www.pexels.com/photo/aerial-view-of-agricultural-fields-and-forests-18777925/",
+    license: "Pexels License — бесплатно для коммерческого использования",
+  },
+  {
+    src: "/images/land-forest.webp",
+    width: 1600,
+    height: 1067,
+    alt: "Аэрофото участка: поля, лес и рельеф",
+    credit: "Vladimir Srajber",
+    source: "Pexels",
+    href: "https://www.pexels.com/photo/an-aerial-view-of-a-farm-with-trees-and-fields-28352643/",
+    license: "Pexels License — бесплатно для коммерческого использования",
+  },
+  {
+    src: "/images/land-terrain.webp",
+    width: 1600,
+    height: 695,
+    alt: "Аэрофото леса и водного рельефа",
+    credit: "Vladimir Srajber",
+    source: "Pexels",
+    href: "https://www.pexels.com/photo/aerial-view-of-forest-and-farmland-in-croatia-31791606/",
+    license: "Pexels License — бесплатно для коммерческого использования",
+  },
+] as const;
+
 export const CONFIDENTIALITY_PILLARS: ConfidentialityPillar[] = [
   {
     index: "01",

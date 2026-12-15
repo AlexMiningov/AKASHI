@@ -161,15 +161,17 @@ export function ContactSection({
     : SITE_META.contacts.telegramUrl;
 
   return (
-    <section id="contact" className="bg-[#0D0F13] py-20 sm:py-28">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+    <section id="contact" className="relative overflow-hidden bg-[#0D0F13] py-24 sm:py-32">
+      <div className="draft-grid pointer-events-none absolute inset-0 opacity-45" />
+      <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
         <div className="max-w-2xl">
-          <p className="font-mono text-[11px] tracking-[0.18em] text-brass uppercase">
+          <p className="font-mono text-[11px] tracking-[0.22em] text-[#c6a67b]/80 uppercase">
             06 / Первый шаг
           </p>
-          <h2 className="mt-3 font-serif text-3xl font-normal leading-tight text-foreground sm:text-5xl">
+          <h2 className="mt-4 font-serif text-4xl font-normal leading-[1.05] text-foreground sm:text-6xl">
             Установочная стратегическая диагностика
           </h2>
+          <div className="draft-rule mt-6 max-w-[12rem]" />
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
             1,5 часа, чтобы увидеть суть вашей задачи, определить «точку перекоса»
             и понять, в каком формате нам имеет смысл двигаться дальше. Оставьте
@@ -178,7 +180,7 @@ export function ContactSection({
         </div>
 
         <div className="mt-12 grid gap-8 lg:grid-cols-12 lg:gap-10">
-          <div className="border border-border/80 bg-[#101217] p-6 sm:p-9 lg:col-span-7">
+          <div className="border border-[#c6a67b]/15 bg-[#101217]/80 p-6 sm:p-10 lg:col-span-7">
             {submitted ? (
               <div className="space-y-6">
                 <div className="flex items-start gap-3.5">
@@ -523,11 +525,11 @@ export function ContactSection({
                   </div>
                 )}
 
-                <div className="pt-2">
-                  <Button
+                <div className="pt-3">
+                  <button
                     type="submit"
                     disabled={submitting}
-                    className="h-12 w-full rounded-sm bg-brass px-6 text-xs font-medium tracking-[0.1em] text-[#0B0C0E] uppercase transition-all hover:bg-brass-soft sm:w-auto"
+                    className="inline-flex h-11 items-center border border-[#c6a67b]/55 bg-transparent px-6 font-sans text-[11px] tracking-[0.18em] text-[#edeae2] uppercase transition-colors duration-700 hover:border-[#c6a67b] hover:text-[#c6a67b] disabled:opacity-60"
                   >
                     {submitting ? (
                       <>
@@ -535,15 +537,18 @@ export function ContactSection({
                         <span>Отправляем запрос…</span>
                       </>
                     ) : (
-                      <span>Отправить заявку</span>
+                      <span>Написать лично</span>
                     )}
-                  </Button>
+                  </button>
+                  <p className="mt-4 max-w-sm text-xs leading-relaxed text-muted-foreground">
+                    Запрос читается лично и остаётся в закрытом контуре.
+                  </p>
                 </div>
               </form>
             )}
           </div>
 
-          <aside className="flex flex-col justify-between gap-6 border border-border/80 bg-[#101217] p-6 sm:p-9 lg:col-span-5">
+          <aside className="flex flex-col justify-between gap-6 border border-[#c6a67b]/15 bg-transparent p-6 sm:p-10 lg:col-span-5">
             <div>
               <p className="font-mono text-[11px] tracking-[0.18em] text-brass uppercase">
                 Прямая связь
