@@ -8,6 +8,7 @@ import { DirectionsSection } from "@/components/directions-section";
 import { FormatsSection } from "@/components/formats-section";
 import { HeroSection } from "@/components/hero-section";
 import { ResultsSection } from "@/components/results-section";
+import { scrollToId, SmoothScroll } from "@/components/smooth-scroll";
 import { SiteHeader } from "@/components/site-header";
 import {
   NAV_LINKS,
@@ -21,10 +22,7 @@ import type {
 } from "@/lib/inquiry";
 
 function scrollToSection(id: string) {
-  const el = document.getElementById(id);
-  if (el) {
-    el.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
+  scrollToId(id);
 }
 
 export function LandingPage() {
@@ -66,6 +64,7 @@ export function LandingPage() {
 
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
+      <SmoothScroll />
       <SiteHeader onBookDiagnostic={handleBookDiagnostic} />
 
       <main className="flex-1">

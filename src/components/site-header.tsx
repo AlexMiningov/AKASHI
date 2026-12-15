@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowUpRight, Menu, Phone, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -19,6 +19,13 @@ interface SiteHeaderProps {
 
 export function SiteHeader({ onBookDiagnostic }: SiteHeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const handleMobileBook = () => {
     setMobileOpen(false);
@@ -26,7 +33,13 @@ export function SiteHeader({ onBookDiagnostic }: SiteHeaderProps) {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/80 bg-[#0B0C0E]/88 backdrop-blur-md">
+    <header
+      className={`sticky top-0 z-40 border-b backdrop-blur-md transition-[background-color,border-color] duration-700 ${
+        scrolled
+          ? "border-[#c6a67b]/30 bg-[#0B0C0E]/94"
+          : "border-transparent bg-[#0B0C0E]/72"
+      }`}
+    >
       <div className="mx-auto flex h-18 max-w-6xl items-center justify-between px-5 sm:px-8">
         <a
           href="#top"

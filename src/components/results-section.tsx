@@ -1,3 +1,4 @@
+import { RiseText } from "@/components/rise-text";
 import { RESULTS } from "@/lib/content";
 
 export function ResultsSection() {
@@ -12,9 +13,10 @@ export function ResultsSection() {
             <p className="font-mono text-[11px] tracking-[0.18em] text-brass-deep uppercase">
               04 / Результаты работы
             </p>
-            <h2 className="mt-3 font-serif text-3xl font-normal leading-tight text-stone-ink sm:text-5xl">
-              Что меняется после калибровки
-            </h2>
+            <RiseText
+              text="Что меняется после калибровки"
+              className="mt-3 font-serif text-3xl font-normal leading-tight text-stone-ink sm:text-5xl"
+            />
           </div>
           <div className="lg:col-span-6">
             <p className="text-sm leading-relaxed text-stone-muted sm:text-base">

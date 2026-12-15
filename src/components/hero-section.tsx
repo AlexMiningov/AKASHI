@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import { Reveal } from "@/components/reveal";
+import { RiseText } from "@/components/rise-text";
 import { DIRECTIONS, SITE_META, type DirectionId } from "@/lib/content";
 
 interface HeroSectionProps {
@@ -21,28 +23,32 @@ export function HeroSection({
 
       <div className="relative mx-auto grid min-h-[92vh] max-w-6xl items-center px-5 py-16 sm:px-8 lg:grid-cols-12 lg:py-0">
         <div className="relative z-10 order-2 pt-10 lg:order-1 lg:col-span-7 lg:py-28 lg:pr-10">
-          <h1 className="font-serif text-[4.4rem] leading-[0.88] font-normal tracking-[-0.03em] text-foreground sm:text-[6.4rem] lg:text-[7.4rem]">
-            Андрей
-            <br />
-            Акаши
-          </h1>
+          <RiseText
+            as="h1"
+            lines={["Андрей", "Акаши"]}
+            immediate
+            className="font-serif text-[4.4rem] leading-[0.88] font-normal tracking-[-0.03em] text-foreground sm:text-[6.4rem] lg:text-[7.4rem]"
+          />
 
-          <p className="mt-7 max-w-xl font-sans text-[11px] leading-[1.9] font-medium tracking-[0.18em] text-[#c6a67b] uppercase sm:text-xs sm:tracking-[0.2em]">
-            Архитектор систем и пространств
-            <br />
-            Стратег
-            <span className="mx-2 text-[#c6a67b]/45">•</span>
-            Проводник смыслов
-          </p>
+          <Reveal delayMs={220}>
+            <p className="mt-7 max-w-xl font-sans text-[11px] leading-[1.9] font-medium tracking-[0.18em] text-[#c6a67b] uppercase sm:text-xs sm:tracking-[0.2em]">
+              Архитектор систем и пространств
+              <br />
+              Стратег
+              <span className="mx-2 text-[#c6a67b]/45">•</span>
+              Проводник смыслов
+            </p>
+          </Reveal>
 
-          <div className="draft-rule mt-8 max-w-xs" />
-
-          <p className="mt-8 max-w-lg font-serif text-[1.65rem] leading-[1.25] font-normal text-foreground/92 sm:text-[1.9rem]">
-            «{SITE_META.tagline}»
-          </p>
-          <p className="mt-5 max-w-md text-sm leading-[1.75] font-light text-muted-foreground">
-            {SITE_META.heroSubtitle}
-          </p>
+          <Reveal delayMs={320}>
+            <div className="draft-rule mt-8 max-w-xs" />
+            <p className="mt-8 max-w-lg font-serif text-[1.65rem] leading-[1.25] font-normal text-foreground/92 sm:text-[1.9rem]">
+              «{SITE_META.tagline}»
+            </p>
+            <p className="mt-5 max-w-md text-sm leading-[1.75] font-light text-muted-foreground">
+              {SITE_META.heroSubtitle}
+            </p>
+          </Reveal>
 
           <button
             type="button"
@@ -60,7 +66,7 @@ export function HeroSection({
             fill
             priority
             sizes="(max-width: 1024px) 100vw, 46vw"
-            className="portrait-fade object-cover object-[center_22%]"
+            className="portrait-fade hero-media object-cover object-[center_22%]"
           />
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_36%,rgba(11,12,14,0.55)_78%,#0B0C0E_100%)]" />
         </div>

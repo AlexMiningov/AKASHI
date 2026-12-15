@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { Reveal } from "@/components/reveal";
+import { RiseText } from "@/components/rise-text";
 import { DIRECTIONS, LAND_PHOTOS, type DirectionId } from "@/lib/content";
 
 interface DirectionsSectionProps {
@@ -29,9 +30,10 @@ export function DirectionsSection({
           <p className="font-mono text-[11px] tracking-[0.22em] text-[#c6a67b]/80 uppercase">
             02 / Направления работы
           </p>
-          <h2 className="mt-4 max-w-3xl font-serif text-4xl font-normal leading-[1.05] text-foreground sm:text-6xl">
-            Одна оптика — три масштаба
-          </h2>
+          <RiseText
+            text="Одна оптика — три масштаба"
+            className="mt-4 max-w-3xl font-serif text-4xl font-normal leading-[1.05] text-foreground sm:text-6xl"
+          />
           <div className="draft-rule mt-6 max-w-[12rem]" />
           <p className="mt-6 max-w-2xl text-sm leading-[1.8] font-light text-muted-foreground sm:text-base">
             Бизнес, пространство на земле и внутреннее состояние лидера подчиняются
@@ -54,7 +56,7 @@ export function DirectionsSection({
                     alt={photo.alt}
                     fill
                     sizes="(max-width: 640px) 100vw, 33vw"
-                    className="object-cover"
+                    className="photo-settle object-cover"
                   />
                   <div className="photo-veil pointer-events-none absolute inset-0" />
                 </div>

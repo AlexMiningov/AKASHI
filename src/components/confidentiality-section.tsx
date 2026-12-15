@@ -1,3 +1,4 @@
+import { RiseText } from "@/components/rise-text";
 import { CONFIDENTIALITY_PILLARS } from "@/lib/content";
 
 export function ConfidentialitySection() {
@@ -11,9 +12,10 @@ export function ConfidentialitySection() {
         <p className="font-mono text-[11px] tracking-[0.22em] text-[#c6a67b]/70 uppercase">
           05 / Конфиденциальность
         </p>
-        <h2 className="mt-6 font-serif text-4xl font-normal leading-[1.08] text-foreground sm:text-6xl">
-          Закрытый контур
-        </h2>
+        <RiseText
+          text="Закрытый контур"
+          className="mt-6 font-serif text-4xl font-normal leading-[1.08] text-foreground sm:text-6xl"
+        />
         <div className="draft-rule mt-8 max-w-[8rem] opacity-70" />
         <p className="mt-10 max-w-xl text-sm leading-[1.9] font-light text-muted-foreground">
           Имена, архитектура компаний и личные переходы не публикуются. По запросу

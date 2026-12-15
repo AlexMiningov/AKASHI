@@ -24,6 +24,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { RiseText } from "@/components/rise-text";
 import { SITE_META } from "@/lib/content";
 import {
   DIRECTION_OPTIONS,
@@ -168,9 +169,10 @@ export function ContactSection({
           <p className="font-mono text-[11px] tracking-[0.22em] text-[#c6a67b]/80 uppercase">
             06 / Первый шаг
           </p>
-          <h2 className="mt-4 font-serif text-4xl font-normal leading-[1.05] text-foreground sm:text-6xl">
-            Установочная стратегическая диагностика
-          </h2>
+          <RiseText
+            text="Установочная стратегическая диагностика"
+            className="mt-4 font-serif text-4xl font-normal leading-[1.05] text-foreground sm:text-6xl"
+          />
           <div className="draft-rule mt-6 max-w-[12rem]" />
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
             1,5 часа, чтобы увидеть суть вашей задачи, определить «точку перекоса»

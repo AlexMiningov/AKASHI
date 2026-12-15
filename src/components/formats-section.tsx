@@ -2,6 +2,7 @@
 
 import { FORMATS, type FormatId } from "@/lib/content";
 import { Reveal } from "@/components/reveal";
+import { RiseText } from "@/components/rise-text";
 
 interface FormatsSectionProps {
   onSelectFormatForInquiry: (format: FormatId) => void;
@@ -21,9 +22,10 @@ export function FormatsSection({
           <p className="font-mono text-[11px] tracking-[0.22em] text-[#c6a67b]/80 uppercase">
             03 / Форматы взаимодействия
           </p>
-          <h2 className="mt-4 max-w-3xl font-serif text-4xl font-normal leading-[1.05] text-foreground sm:text-6xl">
-            От одной сессии до долгосрочного партнёрства
-          </h2>
+          <RiseText
+            text="От одной сессии до долгосрочного партнёрства"
+            className="mt-4 max-w-3xl font-serif text-4xl font-normal leading-[1.05] text-foreground sm:text-6xl"
+          />
           <div className="draft-rule mt-6 max-w-[12rem]" />
           <p className="mt-6 max-w-xl text-sm leading-[1.8] font-light text-muted-foreground">
             Каждый масштаб задачи требует своей глубины включения. Вход почти всегда

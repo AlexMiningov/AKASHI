@@ -1,4 +1,5 @@
 import { Check, Minus } from "lucide-react";
+import { RiseText } from "@/components/rise-text";
 import { PROCESS_STEPS, ROLE_BOUNDARIES, SITE_META } from "@/lib/content";
 
 export function ApproachSection() {
@@ -13,9 +14,10 @@ export function ApproachSection() {
             <p className="font-mono text-[11px] tracking-[0.18em] text-brass uppercase">
               01 / Принцип работы
             </p>
-            <h2 className="mt-3 font-serif text-3xl font-normal leading-tight text-foreground sm:text-4xl">
-              Внешний навигатор, а не временный сотрудник
-            </h2>
+            <RiseText
+              text="Внешний навигатор, а не временный сотрудник"
+              className="mt-3 font-serif text-3xl font-normal leading-tight text-foreground sm:text-4xl"
+            />
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
               Чёткие границы роли позволяют за несколько часов сделать то, на
               что внутри операционной рутины уходят месяцы.
