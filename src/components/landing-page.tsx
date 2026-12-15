@@ -59,7 +59,7 @@ export function LandingPage() {
   }, []);
 
   return (
-    <div className="flex min-h-screen flex-col bg-background text-foreground">
+    <div className="flex min-h-screen flex-col bg-stone-surface text-stone-ink">
       <SmoothScroll />
       <SiteHeader onBookDiagnostic={handleBookDiagnostic} />
 

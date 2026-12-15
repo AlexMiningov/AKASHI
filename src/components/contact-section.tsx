@@ -162,27 +162,25 @@ export function ContactSection({
     : SITE_META.contacts.telegramUrl;
 
   return (
-    <section id="contact" className="relative overflow-hidden bg-[#0D0F13] py-24 sm:py-32">
-      <div className="draft-grid pointer-events-none absolute inset-0 opacity-45" />
-      <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
+    <section id="contact" className="overflow-x-clip bg-stone-surface py-20 text-stone-ink sm:py-28">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="max-w-2xl">
-          <p className="font-mono text-[11px] tracking-[0.22em] text-[#c6a67b]/80 uppercase">
+          <p className="font-mono text-[11px] tracking-[0.22em] text-brass-deep uppercase">
             06 / Первый шаг
           </p>
           <RiseText
             text="Установочная стратегическая диагностика"
-            className="mt-4 font-serif text-4xl font-normal leading-[1.05] text-foreground sm:text-6xl"
+            className="mt-4 font-serif text-4xl font-normal leading-[1.02] text-stone-ink sm:text-6xl"
           />
-          <div className="draft-rule mt-6 max-w-[12rem]" />
-          <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
+          <p className="mt-4 text-sm leading-relaxed text-stone-muted sm:text-base">
             1,5 часа, чтобы увидеть суть вашей задачи, определить «точку перекоса»
             и понять, в каком формате нам имеет смысл двигаться дальше. Оставьте
             запрос через форму ниже — я изучу вводные и отвечу лично.
           </p>
         </div>
 
-        <div className="mt-12 grid gap-8 lg:grid-cols-12 lg:gap-10">
-          <div className="border border-[#c6a67b]/15 bg-[#101217]/80 p-6 sm:p-10 lg:col-span-7">
+        <div className="mt-12 grid min-w-0 gap-8 lg:grid-cols-12 lg:gap-10">
+          <div className="min-w-0 border border-[#c6a67b]/15 bg-[#101217]/80 p-6 sm:p-10 lg:col-span-7">
             {submitted ? (
               <div className="space-y-6">
                 <div className="flex items-start gap-3.5">
@@ -317,7 +315,7 @@ export function ContactSection({
                     >
                       <SelectTrigger
                         id="inquiry-direction"
-                        className="h-11 w-full rounded-sm border-input bg-[#0C0E12] px-3 text-sm text-foreground"
+                        className="h-11 w-full min-w-0 rounded-sm border-input bg-[#0C0E12] px-3 text-sm text-foreground"
                       >
                         <SelectValue>
                           {getDirectionLabel(direction)}
@@ -359,7 +357,7 @@ export function ContactSection({
                     >
                       <SelectTrigger
                         id="inquiry-format"
-                        className="h-11 w-full rounded-sm border-input bg-[#0C0E12] px-3 text-sm text-foreground"
+                        className="h-11 w-full min-w-0 rounded-sm border-input bg-[#0C0E12] px-3 text-sm text-foreground"
                       >
                         <SelectValue>{getFormatLabel(format)}</SelectValue>
                       </SelectTrigger>
@@ -550,20 +548,20 @@ export function ContactSection({
             )}
           </div>
 
-          <aside className="flex flex-col justify-between gap-6 border border-[#c6a67b]/15 bg-transparent p-6 sm:p-10 lg:col-span-5">
+          <aside className="flex min-w-0 flex-col justify-between gap-6 border border-[#141518]/10 bg-white/60 p-6 text-stone-ink sm:p-10 lg:col-span-5">
             <div>
-              <p className="font-mono text-[11px] tracking-[0.18em] text-brass uppercase">
+              <p className="font-mono text-[11px] tracking-[0.18em] text-brass-deep uppercase">
                 Прямая связь
               </p>
-              <h3 className="mt-3 font-serif text-3xl font-normal text-foreground">
+              <h3 className="mt-3 font-serif text-3xl font-normal text-stone-ink">
                 Контакты Андрея Акаши
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              <p className="mt-3 text-sm leading-relaxed text-stone-muted">
                 Если удобнее начать с короткого личного сообщения или звонка —
                 выберите прямой канал.
               </p>
 
-              <div className="mt-8 divide-y divide-border/70 border-y border-border/70">
+              <div className="mt-8 divide-y divide-[#141518]/10 border-y border-[#141518]/10">
                 <a
                   href={SITE_META.contacts.telegramUrl}
                   target="_blank"
@@ -575,10 +573,10 @@ export function ContactSection({
                       <Send className="size-4" />
                     </span>
                     <div>
-                      <p className="font-mono text-[10px] tracking-[0.16em] text-muted-foreground uppercase">
+                      <p className="font-mono text-[10px] tracking-[0.16em] text-stone-muted uppercase">
                         Telegram (основной канал)
                       </p>
-                      <p className="mt-0.5 text-base font-medium text-foreground group-hover:text-brass">
+                      <p className="mt-0.5 text-base font-medium text-stone-ink group-hover:text-brass-deep">
                         {SITE_META.contacts.telegramHandle}
                       </p>
                     </div>
@@ -591,14 +589,14 @@ export function ContactSection({
                   className="group flex items-center justify-between py-4 transition-colors"
                 >
                   <div className="flex items-center gap-3.5">
-                    <span className="flex size-9 items-center justify-center border border-border bg-[#0C0E12] text-brass/90">
+                    <span className="flex size-9 items-center justify-center border border-[#141518]/15 bg-stone-surface text-brass-deep">
                       <Phone className="size-4" />
                     </span>
                     <div>
-                      <p className="font-mono text-[10px] tracking-[0.16em] text-muted-foreground uppercase">
+                      <p className="font-mono text-[10px] tracking-[0.16em] text-stone-muted uppercase">
                         Беларусь
                       </p>
-                      <p className="mt-0.5 font-mono text-sm text-foreground group-hover:text-brass">
+                      <p className="mt-0.5 font-mono text-sm text-stone-ink group-hover:text-brass-deep">
                         {SITE_META.contacts.phoneByDisplay}
                       </p>
                     </div>
@@ -611,14 +609,14 @@ export function ContactSection({
                   className="group flex items-center justify-between py-4 transition-colors"
                 >
                   <div className="flex items-center gap-3.5">
-                    <span className="flex size-9 items-center justify-center border border-border bg-[#0C0E12] text-brass/90">
+                    <span className="flex size-9 items-center justify-center border border-[#141518]/15 bg-stone-surface text-brass-deep">
                       <Phone className="size-4" />
                     </span>
                     <div>
-                      <p className="font-mono text-[10px] tracking-[0.16em] text-muted-foreground uppercase">
+                      <p className="font-mono text-[10px] tracking-[0.16em] text-stone-muted uppercase">
                         Россия
                       </p>
-                      <p className="mt-0.5 font-mono text-sm text-foreground group-hover:text-brass">
+                      <p className="mt-0.5 font-mono text-sm text-stone-ink group-hover:text-brass-deep">
                         {SITE_META.contacts.phoneRuDisplay}
                       </p>
                     </div>
@@ -628,8 +626,8 @@ export function ContactSection({
               </div>
             </div>
 
-            <div className="border-t border-border/70 pt-5 text-xs leading-relaxed text-muted-foreground">
-              <p className="font-mono text-[10px] tracking-[0.16em] text-brass uppercase">
+            <div className="border-t border-[#141518]/10 pt-5 text-xs leading-relaxed text-stone-muted">
+              <p className="font-mono text-[10px] tracking-[0.16em] text-brass-deep uppercase">
                 Ритм ответа
               </p>
               <p className="mt-2">

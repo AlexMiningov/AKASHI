@@ -14,54 +14,52 @@ export function FormatsSection({
   return (
     <section
       id="formats"
-      className="relative overflow-hidden border-b border-border/70 bg-[#0D0F13] py-24 sm:py-32"
+      className="border-b border-[#141518]/10 bg-stone-surface py-20 text-stone-ink sm:py-28"
     >
-      <div className="draft-grid pointer-events-none absolute inset-0 opacity-50" />
-      <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal>
-          <p className="font-mono text-[11px] tracking-[0.22em] text-[#c6a67b]/80 uppercase">
+          <p className="font-mono text-[11px] tracking-[0.22em] text-brass-deep uppercase">
             03 / Форматы взаимодействия
           </p>
           <RiseText
             text="От одной сессии до долгосрочного партнёрства"
-            className="mt-4 max-w-3xl font-serif text-4xl font-normal leading-[1.05] text-foreground sm:text-6xl"
+            className="mt-4 max-w-3xl font-serif text-4xl font-normal leading-[1.02] text-stone-ink sm:text-6xl"
           />
-          <div className="draft-rule mt-6 max-w-[12rem]" />
-          <p className="mt-6 max-w-xl text-sm leading-[1.8] font-light text-muted-foreground">
+          <p className="mt-6 max-w-xl text-sm leading-[1.8] font-light text-stone-muted">
             Каждый масштаб задачи требует своей глубины включения. Вход почти всегда
             начинается с установочной диагностики, чтобы сверить контекст и точность
             взаимодействия.
           </p>
         </Reveal>
 
-        <div className="mt-16 border-t border-[#c6a67b]/25">
+        <div className="mt-16 border-t border-[#141518]/12">
           {FORMATS.map((item, index) => (
             <Reveal key={item.id} delayMs={index * 80}>
-              <article className="grid gap-6 border-b border-[#c6a67b]/20 py-8 sm:grid-cols-12 sm:gap-8 sm:py-10">
+              <article className="grid gap-6 border-b border-[#141518]/12 py-8 sm:grid-cols-12 sm:gap-8 sm:py-10">
                 <div className="sm:col-span-4">
-                  <p className="font-mono text-sm tracking-[0.2em] text-[#c6a67b]">
+                  <p className="font-mono text-sm tracking-[0.2em] text-brass-deep">
                     {item.index}
                   </p>
-                  <h3 className="mt-3 font-serif text-3xl font-normal text-foreground">
+                  <h3 className="mt-3 font-serif text-3xl font-normal text-stone-ink">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-xs tracking-[0.14em] text-muted-foreground uppercase">
+                  <p className="mt-2 text-xs tracking-[0.14em] text-stone-muted uppercase">
                     {item.category}
-                    <span className="mx-2 text-[#c6a67b]/40">/</span>
+                    <span className="mx-2 text-brass-deep/40">/</span>
                     {item.duration}
                   </p>
                   {item.recommended ? (
-                    <p className="mt-4 text-[11px] tracking-[0.16em] text-[#c6a67b]/80 uppercase">
+                    <p className="mt-4 text-[11px] tracking-[0.16em] text-brass-deep uppercase">
                       Рекомендуемый первый шаг
                     </p>
                   ) : null}
                 </div>
 
                 <div className="sm:col-span-6">
-                  <p className="text-sm leading-[1.8] text-foreground/90">
+                  <p className="text-sm leading-[1.8] text-stone-ink/90">
                     {item.essence}
                   </p>
-                  <p className="mt-3 text-sm leading-[1.8] text-muted-foreground">
+                  <p className="mt-3 text-sm leading-[1.8] text-stone-muted">
                     {item.audience}
                   </p>
                 </div>
@@ -70,7 +68,7 @@ export function FormatsSection({
                   <button
                     type="button"
                     onClick={() => onSelectFormatForInquiry(item.id)}
-                    className="text-[11px] tracking-[0.16em] text-[#c6a67b] uppercase underline decoration-[#c6a67b]/30 underline-offset-4 transition-colors duration-700 hover:text-[#edeae2]"
+                    className="text-[11px] tracking-[0.16em] text-brass-deep uppercase underline decoration-brass-deep/30 underline-offset-4 transition-colors duration-700 hover:text-stone-ink"
                   >
                     Выбрать
                   </button>
