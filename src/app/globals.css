@@ -105,6 +105,16 @@
   background-size: 88px 88px;
 }
 
+.footer-mark {
+  container-type: inline-size;
+}
+
+.footer-mark p {
+  font-size: 50cqi;
+  line-height: 0.76;
+  letter-spacing: -0.045em;
+}
+
 .draft-rule {
   height: 1px;
   width: 100%;
