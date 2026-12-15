@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, JetBrains_Mono, Manrope } from "next/font/google";
+import { JetBrains_Mono, Manrope, Sofia_Sans_Extra_Condensed } from "next/font/google";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
-  subsets: ["latin", "cyrillic"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
+// Deadwater sets display type in Humane. That file has no Cyrillic, so Russian
+// headlines use Sofia Sans Extra Condensed: the same tall, narrow grotesque.
+const display = Sofia_Sans_Extra_Condensed({
+  variable: "--font-display",
+  subsets: ["latin", "cyrillic", "cyrillic-ext"],
+  weight: ["500", "600"],
   display: "swap",
 });
 
@@ -41,7 +42,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="ru"
-      className={`dark ${cormorant.variable} ${manrope.variable} ${jetbrainsMono.variable} h-full`}
+      className={`dark ${display.variable} ${manrope.variable} ${jetbrainsMono.variable} h-full`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground selection:bg-brass/30">
         {children}
