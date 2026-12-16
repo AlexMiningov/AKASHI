@@ -94,7 +94,7 @@ export function ApproachSection() {
         </div>
 
         <div className="mt-24">
-          <SectionMark>Как мы работаем</SectionMark>
+          <SectionMark>Как я работаю</SectionMark>
           <p className="mt-4 max-w-md text-sm leading-relaxed text-[#9b9b9b]">
             Без шаблонов и лишней суеты — логика каждого взаимодействия
           </p>

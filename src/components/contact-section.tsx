@@ -236,7 +236,7 @@ export function ContactSection({
         {embedded ? null : (
           <div className="rounded-[2rem] bg-[#E4F56B] px-6 py-12 text-[#141414] sm:px-12 sm:py-16">
             <h2 className="max-w-xl font-serif text-4xl leading-[1.05] font-medium tracking-[-0.03em] sm:text-6xl">
-              Начнём с установочной диагностики
+              Начну с установочной диагностики
             </h2>
             <a
               href="#inquiry-form"
@@ -269,7 +269,7 @@ export function ContactSection({
           </h2>
           <p className="mt-3 max-w-3xl text-base leading-relaxed text-muted-foreground">
             1,5 часа, чтобы увидеть суть вашей задачи, определить «точку перекоса»
-            и понять, в каком формате нам имеет смысл двигаться дальше. Оставьте
+            и понять, в каком формате мне имеет смысл двигаться дальше. Оставьте
             запрос через форму ниже — я изучу вводные и отвечу лично.
           </p>
         </div>
@@ -578,7 +578,7 @@ export function ContactSection({
                     {submitting ? (
                       <>
                         <Loader2 className="mr-2 size-4 animate-spin" />
-                        <span>Отправляем запрос…</span>
+                        <span>Отправляю запрос…</span>
                       </>
                     ) : (
                       <span>Написать лично</span>

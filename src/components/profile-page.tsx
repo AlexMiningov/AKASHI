@@ -213,7 +213,7 @@ export function ProfilePage() {
           data-settle
           className={`${card} lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none lg:backdrop-blur-none`}
         >
-          <p className="text-sm text-muted-foreground">Как мы работаем</p>
+          <p className="text-sm text-muted-foreground">Как я работаю</p>
           <ol className="mt-4 space-y-4 lg:mt-8 lg:grid lg:grid-cols-3 lg:gap-4 lg:space-y-0">
             {PROCESS_STEPS.map((step) => (
               <li
@@ -274,7 +274,7 @@ export function ProfilePage() {
             Что меняется после калибровки
           </h2>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
-            Итог нашей работы — не вдохновляющий разговор, который забывается через
+            Итог моей работы — не вдохновляющий разговор, который забывается через
             два дня, а устойчивая архитектура решений, экономящая месяцы сил, времени
             и ресурсов.
           </p>
