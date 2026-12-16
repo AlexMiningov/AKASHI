@@ -12,17 +12,9 @@ import {
   RotateCcw,
   Send,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { SITE_META } from "@/lib/content";
 import {
@@ -43,6 +35,56 @@ interface ContactSectionProps {
   onDirectionChange: (value: InquiryDirectionValue) => void;
   onFormatChange: (value: InquiryFormatValue) => void;
   embedded?: boolean;
+}
+
+function ChoiceCards<T extends string>({
+  legend,
+  name,
+  value,
+  options,
+  onChange,
+  error,
+}: {
+  legend: string;
+  name: string;
+  value: T;
+  options: readonly { value: T; label: string }[];
+  onChange: (value: T) => void;
+  error?: string;
+}) {
+  return (
+    <fieldset className="min-w-0 space-y-2">
+      <legend className="text-xs font-medium tracking-[0.06em] text-foreground/85 uppercase">
+        {legend}
+      </legend>
+      <div className="grid gap-2">
+        {options.map((opt) => {
+          const selected = value === opt.value;
+          return (
+            <label
+              key={opt.value}
+              className={
+                selected
+                  ? "flex cursor-pointer items-start gap-3 rounded-xl border border-[#E4F56B] bg-[#E4F56B]/12 px-3.5 py-3 text-sm leading-snug text-white"
+                  : "flex cursor-pointer items-start gap-3 rounded-xl border border-white/12 bg-[#0C0E12] px-3.5 py-3 text-sm leading-snug text-white/85 hover:border-white/30"
+              }
+            >
+              <input
+                type="radio"
+                name={name}
+                value={opt.value}
+                checked={selected}
+                onChange={() => onChange(opt.value)}
+                className="mt-1 size-4 shrink-0 accent-[#E4F56B]"
+              />
+              <span className="min-w-0 flex-1 break-words">{opt.label}</span>
+            </label>
+          );
+        })}
+      </div>
+      {error ? <p className="text-xs text-destructive">{error}</p> : null}
+    </fieldset>
+  );
 }
 
 interface SubmittedState {
@@ -190,7 +232,7 @@ export function ContactSection({
           id="inquiry-form"
           className={
             embedded
-              ? "rounded-[28px] border border-white/10 bg-black/45 p-5 backdrop-blur-xl"
+              ? "rounded-[28px] border border-white/10 bg-black/45 p-5 backdrop-blur-xl lg:p-8"
               : "mt-16 max-w-2xl scroll-mt-28"
           }
         >
@@ -200,7 +242,7 @@ export function ContactSection({
           <h2
             className={
               embedded
-                ? "mt-2 font-serif text-[1.7rem] leading-[1.15] font-medium tracking-[-0.03em] text-white"
+                ? "mt-2 font-serif text-[1.7rem] leading-[1.15] font-medium tracking-[-0.03em] text-white lg:text-5xl lg:leading-[1.05]"
                 : "mt-4 font-serif text-4xl font-medium leading-[1.08] tracking-[-0.03em] text-[#f4f4f2] sm:text-5xl"
             }
           >
@@ -213,11 +255,11 @@ export function ContactSection({
           </p>
         </div>
 
-        <div className={embedded ? "grid min-w-0 gap-3" : "mt-12 grid min-w-0 gap-8 lg:grid-cols-12 lg:gap-10"}>
+        <div className={embedded ? "grid min-w-0 gap-3 lg:grid-cols-5 lg:items-start lg:gap-4" : "mt-12 grid min-w-0 gap-8 lg:grid-cols-12 lg:gap-10"}>
           <div
             className={
               embedded
-                ? "min-w-0 rounded-[28px] border border-white/10 bg-black/45 p-5 backdrop-blur-xl"
+                ? "min-w-0 rounded-[28px] border border-white/10 bg-black/45 p-5 backdrop-blur-xl lg:col-span-3 lg:p-8"
                 : "min-w-0 rounded-2xl border border-white/12 bg-[#161616] p-6 sm:p-10 lg:col-span-7"
             }
           >
@@ -241,21 +283,21 @@ export function ContactSection({
                 </div>
 
                 <div className="space-y-2.5 border border-border/80 bg-[#0C0E12] p-5 text-sm">
-                  <div className="flex flex-col gap-0.5 sm:flex-row sm:justify-between">
+                  <div className="flex min-w-0 flex-col gap-0.5">
                     <span className="text-muted-foreground">Направление</span>
-                    <span className="text-foreground">
+                    <span className="break-words text-foreground">
                       {getDirectionLabel(submitted.direction)}
                     </span>
                   </div>
-                  <div className="flex flex-col gap-0.5 sm:flex-row sm:justify-between">
+                  <div className="flex min-w-0 flex-col gap-0.5">
                     <span className="text-muted-foreground">Формат</span>
-                    <span className="text-foreground">
+                    <span className="break-words text-foreground">
                       {getFormatLabel(submitted.format)}
                     </span>
                   </div>
-                  <div className="flex flex-col gap-0.5 sm:flex-row sm:justify-between">
+                  <div className="flex min-w-0 flex-col gap-0.5">
                     <span className="text-muted-foreground">Контакт</span>
-                    <span className="text-foreground">{submitted.contact}</span>
+                    <span className="break-words text-foreground">{submitted.contact}</span>
                   </div>
                   {submitted.message && (
                     <div className="border-t border-border/60 pt-3">
@@ -269,159 +311,98 @@ export function ContactSection({
                   )}
                 </div>
 
-                <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                  <Button
-                    nativeButton={false}
-                    render={
-                      <a
-                        href={telegramShareHref}
-                        target="_blank"
-                        rel="noreferrer"
-                      />
-                    }
-                    className="h-10 rounded-sm bg-brass px-5 text-xs font-medium tracking-[0.08em] text-[#0B0C0E] uppercase hover:bg-brass-soft"
+                <div className="flex flex-col gap-2">
+                  <a
+                    href={telegramShareHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[#E4F56B] px-5 py-2.5 text-center text-[12px] leading-snug font-medium tracking-[0.04em] whitespace-normal text-[#141414] uppercase"
                   >
-                    <Send className="mr-1.5 size-3.5" />
+                    <Send className="size-3.5 shrink-0" />
                     <span>
                       {submitted.delivered === "telegram"
                         ? "Открыть Telegram @Andrey_akashi"
                         : "Передать в Telegram @Andrey_akashi"}
                     </span>
-                  </Button>
+                  </a>
 
-                  <Button
+                  <button
                     type="button"
-                    variant="outline"
                     onClick={handleCopyBrief}
-                    className="h-10 rounded-sm border-border bg-transparent px-4 text-xs font-medium tracking-[0.08em] text-foreground uppercase hover:border-brass/45 hover:bg-white/[0.03]"
+                    className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-transparent px-5 py-2.5 text-center text-[12px] leading-snug font-medium tracking-[0.04em] whitespace-normal text-white uppercase"
                   >
                     {copied ? (
                       <>
-                        <Check className="mr-1.5 size-3.5 text-brass" />
+                        <Check className="size-3.5 shrink-0 text-[#E4F56B]" />
                         <span>Скопировано</span>
                       </>
                     ) : (
                       <>
-                        <Copy className="mr-1.5 size-3.5" />
+                        <Copy className="size-3.5 shrink-0" />
                         <span>Скопировать текст запроса</span>
                       </>
                     )}
-                  </Button>
+                  </button>
 
-                  <Button
+                  <button
                     type="button"
-                    variant="ghost"
                     onClick={() => setSubmitted(null)}
-                    className="h-10 rounded-sm px-3 text-xs text-muted-foreground hover:text-foreground"
+                    className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full px-5 py-2.5 text-center text-[12px] leading-snug whitespace-normal text-white/60"
                   >
-                    <RotateCcw className="mr-1.5 size-3.5" />
+                    <RotateCcw className="size-3.5 shrink-0" />
                     <span>Новый запрос</span>
-                  </Button>
+                  </button>
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} noValidate className="space-y-5">
-                <div className="flex items-center justify-between border-b border-border/70 pb-4">
-                  <div>
-                    <h3 className="font-serif text-2xl font-normal text-foreground">
+              <form onSubmit={handleSubmit} noValidate className="min-w-0 space-y-5">
+                <div className="flex items-start justify-between gap-3 border-b border-border/70 pb-4">
+                  <div className="min-w-0">
+                    <h3 className="font-serif text-2xl leading-tight font-normal break-words text-foreground">
                       Запрос на диагностику или сессию
                     </h3>
-                    <p className="mt-1 text-xs text-muted-foreground">
+                    <p className="mt-1 text-xs leading-relaxed break-words text-muted-foreground">
                       Заполнение занимает 1–2 минуты. Все поля передаются конфиденциально.
                     </p>
                   </div>
-                  <Lock className="hidden size-4 text-brass/80 sm:block" />
+                  <Lock className="mt-1 hidden size-4 shrink-0 text-brass/80 lg:block" />
                 </div>
 
-                <div className="grid gap-5 sm:grid-cols-2">
-                  <div className="space-y-2">
-                    <Label
-                      htmlFor="inquiry-direction"
-                      className="text-xs font-medium tracking-[0.06em] text-foreground/85 uppercase"
-                    >
-                      Направление
-                    </Label>
-                    <Select
-                      value={direction}
-                      onValueChange={(value) => {
-                        if (value) {
-                          onDirectionChange(value as InquiryDirectionValue);
-                          setFieldErrors((prev) => ({
-                            ...prev,
-                            direction: undefined,
-                          }));
-                        }
-                      }}
-                    >
-                      <SelectTrigger
-                        id="inquiry-direction"
-                        className="h-11 w-full min-w-0 rounded-sm border-input bg-[#0C0E12] px-3 text-sm text-foreground"
-                      >
-                        <SelectValue>
-                          {getDirectionLabel(direction)}
-                        </SelectValue>
-                      </SelectTrigger>
-                      <SelectContent className="border-border bg-[#14171D] text-foreground">
-                        {DIRECTION_OPTIONS.map((opt) => (
-                          <SelectItem key={opt.value} value={opt.value}>
-                            {opt.label}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                    {fieldErrors.direction && (
-                      <p className="text-xs text-destructive">
-                        {fieldErrors.direction}
-                      </p>
-                    )}
-                  </div>
+                <ChoiceCards
+                  legend="Направление"
+                  name="inquiry-direction"
+                  value={direction}
+                  options={DIRECTION_OPTIONS}
+                  error={fieldErrors.direction}
+                  onChange={(value) => {
+                    onDirectionChange(value);
+                    setFieldErrors((prev) => ({
+                      ...prev,
+                      direction: undefined,
+                    }));
+                  }}
+                />
 
-                  <div className="space-y-2">
-                    <Label
-                      htmlFor="inquiry-format"
-                      className="text-xs font-medium tracking-[0.06em] text-foreground/85 uppercase"
-                    >
-                      Формат
-                    </Label>
-                    <Select
-                      value={format}
-                      onValueChange={(value) => {
-                        if (value) {
-                          onFormatChange(value as InquiryFormatValue);
-                          setFieldErrors((prev) => ({
-                            ...prev,
-                            format: undefined,
-                          }));
-                        }
-                      }}
-                    >
-                      <SelectTrigger
-                        id="inquiry-format"
-                        className="h-11 w-full min-w-0 rounded-sm border-input bg-[#0C0E12] px-3 text-sm text-foreground"
-                      >
-                        <SelectValue>{getFormatLabel(format)}</SelectValue>
-                      </SelectTrigger>
-                      <SelectContent className="border-border bg-[#14171D] text-foreground">
-                        {FORMAT_OPTIONS.map((opt) => (
-                          <SelectItem key={opt.value} value={opt.value}>
-                            {opt.label}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                    {fieldErrors.format && (
-                      <p className="text-xs text-destructive">
-                        {fieldErrors.format}
-                      </p>
-                    )}
-                  </div>
-                </div>
+                <ChoiceCards
+                  legend="Формат"
+                  name="inquiry-format"
+                  value={format}
+                  options={FORMAT_OPTIONS}
+                  error={fieldErrors.format}
+                  onChange={(value) => {
+                    onFormatChange(value);
+                    setFieldErrors((prev) => ({
+                      ...prev,
+                      format: undefined,
+                    }));
+                  }}
+                />
 
-                <div className="grid gap-5 sm:grid-cols-2">
+                <div className="grid min-w-0 gap-5">
                   <div className="space-y-2">
                     <Label
                       htmlFor="inquiry-name"
-                      className="text-xs font-medium tracking-[0.06em] text-foreground/85 uppercase"
+                      className="block text-xs leading-snug font-medium tracking-[0.06em] break-words text-foreground/85 uppercase"
                     >
                       Ваше имя *
                     </Label>
@@ -439,7 +420,7 @@ export function ContactSection({
                         }
                       }}
                       aria-invalid={Boolean(fieldErrors.name)}
-                      className="h-11 rounded-sm border-input bg-[#0C0E12] px-3.5 text-sm placeholder:text-muted-foreground/60"
+                      className="h-11 w-full min-w-0 rounded-sm border-input bg-[#0C0E12] px-3.5 text-sm placeholder:text-muted-foreground/70"
                     />
                     {fieldErrors.name && (
                       <p className="text-xs text-destructive">
@@ -451,7 +432,7 @@ export function ContactSection({
                   <div className="space-y-2">
                     <Label
                       htmlFor="inquiry-contact"
-                      className="text-xs font-medium tracking-[0.06em] text-foreground/85 uppercase"
+                      className="block text-xs leading-snug font-medium tracking-[0.06em] break-words text-foreground/85 uppercase"
                     >
                       Telegram, телефон или email *
                     </Label>
@@ -471,7 +452,7 @@ export function ContactSection({
                         }
                       }}
                       aria-invalid={Boolean(fieldErrors.contact)}
-                      className="h-11 rounded-sm border-input bg-[#0C0E12] px-3.5 text-sm placeholder:text-muted-foreground/60"
+                      className="h-11 w-full min-w-0 rounded-sm border-input bg-[#0C0E12] px-3.5 text-sm placeholder:text-muted-foreground/70"
                     />
                     {fieldErrors.contact && (
                       <p className="text-xs text-destructive">
@@ -484,7 +465,7 @@ export function ContactSection({
                 <div className="space-y-2">
                   <Label
                     htmlFor="inquiry-message"
-                    className="text-xs font-medium tracking-[0.06em] text-foreground/85 uppercase"
+                    className="block text-xs leading-snug font-medium tracking-[0.06em] break-words text-foreground/85 uppercase"
                   >
                     Кратко о задаче или ситуации
                   </Label>
@@ -504,7 +485,7 @@ export function ContactSection({
                       }
                     }}
                     aria-invalid={Boolean(fieldErrors.message)}
-                    className="min-h-28 resize-y rounded-sm border-input bg-[#0C0E12] px-3.5 py-3 text-sm leading-relaxed placeholder:text-muted-foreground/60"
+                    className="min-h-28 w-full min-w-0 resize-y rounded-sm border-input bg-[#0C0E12] px-3.5 py-3 text-sm leading-relaxed break-words placeholder:text-muted-foreground/70"
                   />
                   {fieldErrors.message && (
                     <p className="text-xs text-destructive">
@@ -530,7 +511,7 @@ export function ContactSection({
                 </div>
 
                 <div className="space-y-2 pt-1">
-                  <label className="flex cursor-pointer items-start gap-3 text-xs leading-relaxed text-muted-foreground">
+                  <label className="flex min-w-0 cursor-pointer items-start gap-3 text-xs leading-relaxed text-white/75">
                     <Checkbox
                       checked={consent}
                       onCheckedChange={(checked) => {
@@ -542,9 +523,9 @@ export function ContactSection({
                           }));
                         }
                       }}
-                      className="mt-0.5 border-input data-checked:border-brass data-checked:bg-brass data-checked:text-[#0B0C0E]"
+                      className="mt-0.5 border-white/30 data-checked:border-[#E4F56B] data-checked:bg-[#E4F56B] data-checked:text-[#141414]"
                     />
-                    <span>
+                    <span className="min-w-0 flex-1 break-words">
                       Подтверждаю отправку запроса лично Андрею Акаши для
                       первичной связи в закрытом, конфиденциальном контуре.
                     </span>
@@ -569,7 +550,7 @@ export function ContactSection({
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="inline-flex h-11 items-center rounded-full bg-[#E4F56B] px-6 font-sans text-[12px] font-medium tracking-[0.08em] text-[#141414] uppercase transition-colors duration-500 hover:bg-[#f3ff9a] disabled:opacity-60"
+                    className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-[#E4F56B] px-6 py-2.5 text-center font-sans text-[12px] leading-snug font-medium tracking-[0.08em] whitespace-normal text-[#141414] uppercase transition-colors duration-500 hover:bg-[#f3ff9a] disabled:opacity-60 lg:w-fit"
                   >
                     {submitting ? (
                       <>
@@ -580,7 +561,7 @@ export function ContactSection({
                       <span>Написать лично</span>
                     )}
                   </button>
-                  <p className="mt-4 max-w-sm text-xs leading-relaxed text-muted-foreground">
+                  <p className="mt-4 text-xs leading-relaxed break-words text-muted-foreground">
                     Запрос читается лично и остаётся в закрытом контуре.
                   </p>
                 </div>
@@ -591,7 +572,7 @@ export function ContactSection({
           <aside
             className={
               embedded
-                ? "flex min-w-0 flex-col gap-4 rounded-[28px] border border-white/10 bg-black/45 p-5 text-[#f4f4f2] backdrop-blur-xl"
+                ? "flex min-w-0 flex-col gap-4 rounded-[28px] border border-white/10 bg-black/45 p-5 text-[#f4f4f2] backdrop-blur-xl lg:col-span-2 lg:p-8"
                 : "flex min-w-0 flex-col justify-between gap-6 rounded-2xl border border-white/12 bg-[#151515] p-6 text-[#f4f4f2] sm:p-10 lg:col-span-5"
             }
           >
