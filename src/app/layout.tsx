@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Manrope, Sofia_Sans_Extra_Condensed } from "next/font/google";
+import { JetBrains_Mono, Manrope, Onest } from "next/font/google";
 import "./globals.css";
 
-// Deadwater sets display type in Humane. That file has no Cyrillic, so Russian
-// headlines use Sofia Sans Extra Condensed: the same tall, narrow grotesque.
-const display = Sofia_Sans_Extra_Condensed({
+const display = Onest({
   variable: "--font-display",
   subsets: ["latin", "cyrillic", "cyrillic-ext"],
-  weight: ["500", "600"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 

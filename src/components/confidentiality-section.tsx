@@ -1,40 +1,30 @@
-import { RiseText } from "@/components/rise-text";
+import { SectionMark } from "@/components/section-mark";
 import { CONFIDENTIALITY_PILLARS } from "@/lib/content";
 
 export function ConfidentialitySection() {
   return (
-    <section
-      id="confidentiality"
-      className="relative overflow-hidden border-b border-border/70 bg-[#0B0C0E] py-28 sm:py-40"
-    >
-      <div className="draft-grid pointer-events-none absolute inset-0 opacity-40" />
-      <div className="relative mx-auto max-w-3xl px-5 sm:px-8">
-        <p className="font-mono text-[11px] tracking-[0.22em] text-[#c6a67b]/70 uppercase">
-          05 / Конфиденциальность
-        </p>
-        <RiseText
-          text="Закрытый контур"
-          className="mt-6 font-serif text-4xl font-normal leading-[1.08] text-foreground sm:text-6xl"
-        />
-        <div className="draft-rule mt-8 max-w-[8rem] opacity-70" />
-        <p className="mt-10 max-w-xl text-sm leading-[1.9] font-light text-muted-foreground">
+    <section id="confidentiality" className="bg-[#111111] py-20 sm:py-28">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <SectionMark>05 / Конфиденциальность</SectionMark>
+        <h2 className="mt-5 max-w-xl font-serif text-4xl leading-[1.05] font-medium tracking-[-0.03em] text-[#f4f4f2] sm:text-5xl">
+          Закрытый контур
+        </h2>
+        <p className="mt-5 max-w-xl text-sm leading-[1.8] text-[#9b9b9b]">
           Имена, архитектура компаний и личные переходы не публикуются. По запросу
           работа фиксируется соглашением о неразглашении.
         </p>
-
-        <div className="mt-16 space-y-12">
+        <div className="mt-12 grid gap-4 lg:grid-cols-3">
           {CONFIDENTIALITY_PILLARS.map((pillar) => (
-            <div key={pillar.index}>
-              <p className="font-mono text-[10px] tracking-[0.2em] text-[#c6a67b]/60">
-                {pillar.index}
-              </p>
-              <h3 className="mt-3 font-serif text-2xl font-normal text-foreground/90">
+            <article
+              key={pillar.index}
+              className="rounded-2xl border border-white/12 bg-[#151515] p-6"
+            >
+              <span className="font-mono text-[11px] text-[#E4F56B]">{pillar.index}</span>
+              <h3 className="mt-5 font-serif text-xl font-medium text-[#f4f4f2]">
                 {pillar.title}
               </h3>
-              <p className="mt-3 max-w-lg text-sm leading-[1.85] text-muted-foreground">
-                {pillar.description}
-              </p>
-            </div>
+              <p className="mt-3 text-sm leading-[1.7] text-[#9b9b9b]">{pillar.description}</p>
+            </article>
           ))}
         </div>
       </div>

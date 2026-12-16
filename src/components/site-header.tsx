@@ -36,17 +36,17 @@ export function SiteHeader({ onBookDiagnostic }: SiteHeaderProps) {
     <header
       className={`sticky top-0 z-40 border-b backdrop-blur-md transition-[background-color,border-color] duration-700 ${
         scrolled
-          ? "border-[#c6a67b]/30 bg-[#0B0C0E]/94"
-          : "border-transparent bg-[#0B0C0E]/72"
+          ? "border-white/10 bg-[#111111]/94"
+          : "border-transparent bg-[#111111]/55"
       }`}
     >
       <div className="mx-auto flex h-18 max-w-6xl items-center justify-between px-5 sm:px-8">
         <a
           href="#top"
-          className="group inline-flex items-center gap-3 text-foreground transition-colors hover:text-brass"
+          className="group inline-flex items-center gap-3 text-foreground transition-colors hover:text-[#E4F56B]"
         >
-          <span className="inline-block size-1.5 rounded-full bg-brass transition-transform duration-300 group-hover:scale-125" />
-          <span className="font-serif text-xl font-medium tracking-[0.14em] uppercase">
+          <span className="inline-block size-1.5 rounded-full bg-[#E4F56B]" />
+          <span className="font-sans text-base font-medium tracking-[-0.02em]">
             {SITE_META.brandName}
           </span>
         </a>
@@ -70,7 +70,7 @@ export function SiteHeader({ onBookDiagnostic }: SiteHeaderProps) {
           <Button
             type="button"
             onClick={onBookDiagnostic}
-            className="h-9 rounded-sm bg-brass px-4 text-xs font-medium tracking-[0.08em] text-[#0B0C0E] uppercase hover:bg-brass-soft"
+            className="h-9 rounded-full bg-[#E4F56B] px-4 text-xs font-medium text-[#141414] hover:bg-[#f3ff9a]"
           >
             Назначить диагностику
           </Button>
@@ -109,7 +109,7 @@ export function SiteHeader({ onBookDiagnostic }: SiteHeaderProps) {
                     key={item.href}
                     href={item.href}
                     onClick={() => setMobileOpen(false)}
-                    className="flex items-center justify-between py-3.5 text-sm text-foreground/90 transition-colors hover:text-brass"
+                    className="flex items-center justify-between py-3.5 text-sm text-foreground/90 transition-colors hover:text-[#E4F56B]"
                   >
                     <span>{item.label}</span>
                     <ArrowUpRight className="size-3.5 text-muted-foreground" />
@@ -121,7 +121,7 @@ export function SiteHeader({ onBookDiagnostic }: SiteHeaderProps) {
                 <Button
                   type="button"
                   onClick={handleMobileBook}
-                  className="h-10 w-full rounded-sm bg-brass text-xs font-medium tracking-[0.08em] text-[#0B0C0E] uppercase hover:bg-brass-soft"
+                  className="h-10 w-full rounded-full bg-[#E4F56B] text-xs font-medium text-[#141414] hover:bg-[#f3ff9a]"
                 >
                   Назначить диагностику
                 </Button>
@@ -131,23 +131,23 @@ export function SiteHeader({ onBookDiagnostic }: SiteHeaderProps) {
                     href={SITE_META.contacts.telegramUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center gap-2.5 text-foreground/90 hover:text-brass"
+                    className="flex items-center gap-2.5 text-foreground/90 hover:text-[#E4F56B]"
                   >
-                    <Send className="size-3.5 text-brass" />
+                    <Send className="size-3.5 text-[#E4F56B]" />
                     <span>Telegram: {SITE_META.contacts.telegramHandle}</span>
                   </a>
                   <a
                     href={SITE_META.contacts.phoneByHref}
                     className="flex items-center gap-2.5 hover:text-foreground"
                   >
-                    <Phone className="size-3.5 text-brass/80" />
+                    <Phone className="size-3.5 text-[#E4F56B]" />
                     <span>BY: {SITE_META.contacts.phoneByDisplay}</span>
                   </a>
                   <a
                     href={SITE_META.contacts.phoneRuHref}
                     className="flex items-center gap-2.5 hover:text-foreground"
                   >
-                    <Phone className="size-3.5 text-brass/80" />
+                    <Phone className="size-3.5 text-[#E4F56B]" />
                     <span>RU: {SITE_META.contacts.phoneRuDisplay}</span>
                   </a>
                 </div>

@@ -1,80 +1,66 @@
 "use client";
 
+import { SectionMark } from "@/components/section-mark";
 import { FORMATS, type FormatId } from "@/lib/content";
-import { Reveal } from "@/components/reveal";
-import { RiseText } from "@/components/rise-text";
 
 interface FormatsSectionProps {
   onSelectFormatForInquiry: (format: FormatId) => void;
 }
 
-export function FormatsSection({
-  onSelectFormatForInquiry,
-}: FormatsSectionProps) {
+export function FormatsSection({ onSelectFormatForInquiry }: FormatsSectionProps) {
   return (
-    <section
-      id="formats"
-      className="border-b border-[#141518]/10 bg-stone-surface py-20 text-stone-ink sm:py-28"
-    >
+    <section id="formats" className="bg-[#111111] py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <Reveal>
-          <p className="font-mono text-[11px] tracking-[0.22em] text-brass-deep uppercase">
-            03 / Форматы взаимодействия
-          </p>
-          <RiseText
-            text="От одной сессии до долгосрочного партнёрства"
-            className="mt-4 max-w-3xl font-serif text-4xl font-normal leading-[1.02] text-stone-ink sm:text-6xl"
-          />
-          <p className="mt-6 max-w-xl text-sm leading-[1.8] font-light text-stone-muted">
-            Каждый масштаб задачи требует своей глубины включения. Вход почти всегда
-            начинается с установочной диагностики, чтобы сверить контекст и точность
-            взаимодействия.
-          </p>
-        </Reveal>
+        <SectionMark>03 / Форматы взаимодействия</SectionMark>
+        <h2 className="mt-5 max-w-3xl font-serif text-4xl leading-[1.05] font-medium tracking-[-0.03em] text-[#f4f4f2] sm:text-5xl">
+          От одной сессии до долгосрочного партнёрства
+        </h2>
+        <p className="mt-5 max-w-xl text-sm leading-[1.75] text-[#9b9b9b]">
+          Каждый масштаб задачи требует своей глубины включения. Вход почти всегда
+          начинается с установочной диагностики, чтобы сверить контекст и точность
+          взаимодействия.
+        </p>
 
-        <div className="mt-16 border-t border-[#141518]/12">
+        <div className="mt-12 space-y-4">
           {FORMATS.map((item, index) => (
-            <Reveal key={item.id} delayMs={index * 80}>
-              <article className="grid gap-6 border-b border-[#141518]/12 py-8 sm:grid-cols-12 sm:gap-8 sm:py-10">
-                <div className="sm:col-span-4">
-                  <p className="font-mono text-sm tracking-[0.2em] text-brass-deep">
-                    {item.index}
-                  </p>
-                  <h3 className="mt-3 font-serif text-3xl font-normal text-stone-ink">
+            <article
+              key={item.id}
+              className="rounded-2xl border border-white/12 bg-[#151515] p-5 sm:p-6"
+              style={{
+                width: `calc(100% - ${index * 18}px)`,
+                marginLeft: index * 18,
+              }}
+            >
+              <div className="flex items-start gap-4">
+                <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#E4F56B] font-mono text-xs font-medium text-[#141414]">
+                  {item.index}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <h3 className="font-serif text-2xl font-medium tracking-[-0.02em] text-[#f4f4f2]">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-xs tracking-[0.14em] text-stone-muted uppercase">
+                  <p className="mt-1 text-xs tracking-[0.12em] text-[#9b9b9b] uppercase">
                     {item.category}
-                    <span className="mx-2 text-brass-deep/40">/</span>
+                    <span className="mx-2 text-white/25">/</span>
                     {item.duration}
                   </p>
                   {item.recommended ? (
-                    <p className="mt-4 text-[11px] tracking-[0.16em] text-brass-deep uppercase">
+                    <p className="mt-3 text-[11px] tracking-[0.14em] text-[#E4F56B] uppercase">
                       Рекомендуемый первый шаг
                     </p>
                   ) : null}
-                </div>
-
-                <div className="sm:col-span-6">
-                  <p className="text-sm leading-[1.8] text-stone-ink/90">
-                    {item.essence}
-                  </p>
-                  <p className="mt-3 text-sm leading-[1.8] text-stone-muted">
-                    {item.audience}
-                  </p>
-                </div>
-
-                <div className="flex items-end sm:col-span-2 sm:justify-end">
+                  <p className="mt-3 text-sm leading-[1.7] text-[#d4d4d4]">{item.essence}</p>
+                  <p className="mt-2 text-sm leading-[1.7] text-[#9b9b9b]">{item.audience}</p>
                   <button
                     type="button"
                     onClick={() => onSelectFormatForInquiry(item.id)}
-                    className="text-[11px] tracking-[0.16em] text-brass-deep uppercase underline decoration-brass-deep/30 underline-offset-4 transition-colors duration-700 hover:text-stone-ink"
+                    className="mt-4 text-[12px] font-medium text-[#E4F56B] underline decoration-[#E4F56B]/40 underline-offset-4"
                   >
                     Выбрать
                   </button>
                 </div>
-              </article>
-            </Reveal>
+              </div>
+            </article>
           ))}
         </div>
       </div>
