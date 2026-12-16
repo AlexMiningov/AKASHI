@@ -10,7 +10,7 @@
   --font-sans: var(--font-manrope);
   --font-serif: var(--font-display);
   --font-heading: var(--font-display);
-  --font-mono: var(--font-jetbrains-mono);
+  --font-mono: var(--font-manrope);
 
   --color-ring: var(--ring);
   --color-input: var(--input);
@@ -57,7 +57,7 @@
   --secondary: #1b1b1b;
   --secondary-foreground: #f4f4f2;
   --muted: #1b1b1b;
-  --muted-foreground: #9b9b9b;
+  --muted-foreground: #c8c8c2;
   --accent: #1c1c1c;
   --accent-foreground: #f4f4f2;
   --destructive: #d46a6a;
@@ -76,6 +76,7 @@
     scroll-behavior: smooth;
     background-color: #111111;
     color: #f4f4f2;
+    overflow-x: clip;
   }
 
   html.lenis {
@@ -88,7 +89,19 @@
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
+    font-size: 1rem;
+    line-height: 1.6;
     text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
   }
 
   ::selection {
@@ -222,6 +235,15 @@
     scroll-behavior: auto;
   }
 
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
   .reveal,
   .reveal-in {
     opacity: 1;
@@ -244,7 +266,7 @@
 .star-dot {
   position: absolute;
   border-radius: 999px;
-  background: #f4f4f2;
+  background: var(--foreground);
   animation: star-twinkle var(--star-dur, 4.5s) ease-in-out infinite;
   animation-delay: var(--star-delay, 0s);
 }

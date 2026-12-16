@@ -54,7 +54,7 @@ function ChoiceCards<T extends string>({
 }) {
   return (
     <fieldset className="min-w-0 space-y-2">
-      <legend className="text-xs font-medium tracking-[0.06em] text-foreground/85 uppercase">
+      <legend className="text-sm font-medium text-foreground">
         {legend}
       </legend>
       <div className="grid gap-2">
@@ -75,9 +75,9 @@ function ChoiceCards<T extends string>({
                 value={opt.value}
                 checked={selected}
                 onChange={() => onChange(opt.value)}
-                className="mt-1 size-4 shrink-0 accent-[#E4F56B]"
+                className="mt-1 size-4 shrink-0 accent-[#E4F56B] focus-visible:outline-none"
               />
-              <span className="min-w-0 flex-1 break-words">{opt.label}</span>
+              <span className="min-w-0 flex-1 text-base leading-snug break-words">{opt.label}</span>
             </label>
           );
         })}
@@ -132,6 +132,25 @@ export function ContactSection({
     const clientCheck = validateInquiry(payload);
     if (!clientCheck.valid || !clientCheck.data) {
       setFieldErrors(clientCheck.errors);
+      const order: [keyof InquiryFieldErrors, string][] = [
+        ["direction", "inquiry-direction"],
+        ["format", "inquiry-format"],
+        ["name", "inquiry-name"],
+        ["contact", "inquiry-contact"],
+        ["message", "inquiry-message"],
+        ["consent", "inquiry-consent"],
+      ];
+      const errors = clientCheck.errors;
+      requestAnimationFrame(() => {
+        for (const [key, id] of order) {
+          if (!errors[key]) continue;
+          const node =
+            document.getElementById(id) ??
+            document.querySelector<HTMLElement>(`[name="${id}"]`);
+          node?.focus();
+          break;
+        }
+      });
       return;
     }
 
@@ -232,11 +251,11 @@ export function ContactSection({
           id="inquiry-form"
           className={
             embedded
-              ? "rounded-[28px] border border-white/10 bg-black/45 p-5 backdrop-blur-xl lg:p-8"
+              ? "rounded-[28px] border border-white/12 bg-black/75 p-5 backdrop-blur-md lg:p-8"
               : "mt-16 max-w-2xl scroll-mt-28"
           }
         >
-          <p className="text-[11px] tracking-[0.16em] text-white/45 uppercase">
+          <p className="text-sm text-muted-foreground">
             06 / Первый шаг
           </p>
           <h2
@@ -248,7 +267,7 @@ export function ContactSection({
           >
             Установочная стратегическая диагностика
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-white/60">
+          <p className="mt-3 max-w-3xl text-base leading-relaxed text-muted-foreground">
             1,5 часа, чтобы увидеть суть вашей задачи, определить «точку перекоса»
             и понять, в каком формате нам имеет смысл двигаться дальше. Оставьте
             запрос через форму ниже — я изучу вводные и отвечу лично.
@@ -259,7 +278,7 @@ export function ContactSection({
           <div
             className={
               embedded
-                ? "min-w-0 rounded-[28px] border border-white/10 bg-black/45 p-5 backdrop-blur-xl lg:col-span-3 lg:p-8"
+                ? "min-w-0 rounded-[28px] border border-white/12 bg-black/75 p-5 backdrop-blur-md lg:col-span-3 lg:p-8"
                 : "min-w-0 rounded-2xl border border-white/12 bg-[#161616] p-6 sm:p-10 lg:col-span-7"
             }
           >
@@ -268,7 +287,7 @@ export function ContactSection({
                 <div className="flex items-start gap-3.5">
                   <CheckCircle2 className="mt-0.5 size-6 shrink-0 text-brass" />
                   <div>
-                    <p className="font-mono text-[11px] tracking-[0.16em] text-brass uppercase">
+                    <p className="text-sm text-[#E4F56B]">
                       Заявка оформлена · {submitted.referenceId}
                     </p>
                     <h3 className="mt-1.5 font-serif text-3xl font-normal text-foreground">
@@ -316,7 +335,7 @@ export function ContactSection({
                     href={telegramShareHref}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[#E4F56B] px-5 py-2.5 text-center text-[12px] leading-snug font-medium tracking-[0.04em] whitespace-normal text-[#141414] uppercase"
+                    className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#E4F56B] px-5 py-2.5 text-center text-sm leading-snug font-medium whitespace-normal text-[#141414] transition-colors duration-200 hover:bg-[#f3ff9a]"
                   >
                     <Send className="size-3.5 shrink-0" />
                     <span>
@@ -329,7 +348,7 @@ export function ContactSection({
                   <button
                     type="button"
                     onClick={handleCopyBrief}
-                    className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-transparent px-5 py-2.5 text-center text-[12px] leading-snug font-medium tracking-[0.04em] whitespace-normal text-white uppercase"
+                    className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-white/15 bg-transparent px-5 py-2.5 text-center text-sm leading-snug font-medium whitespace-normal text-white transition-colors duration-200 hover:border-[#E4F56B]/60"
                   >
                     {copied ? (
                       <>
@@ -347,7 +366,7 @@ export function ContactSection({
                   <button
                     type="button"
                     onClick={() => setSubmitted(null)}
-                    className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full px-5 py-2.5 text-center text-[12px] leading-snug whitespace-normal text-white/60"
+                    className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-2.5 text-center text-sm leading-snug whitespace-normal text-muted-foreground transition-colors duration-200 hover:text-foreground"
                   >
                     <RotateCcw className="size-3.5 shrink-0" />
                     <span>Новый запрос</span>
@@ -361,7 +380,7 @@ export function ContactSection({
                     <h3 className="font-serif text-2xl leading-tight font-normal break-words text-foreground">
                       Запрос на диагностику или сессию
                     </h3>
-                    <p className="mt-1 text-xs leading-relaxed break-words text-muted-foreground">
+                    <p className="mt-1 text-sm leading-relaxed break-words text-muted-foreground">
                       Заполнение занимает 1–2 минуты. Все поля передаются конфиденциально.
                     </p>
                   </div>
@@ -402,7 +421,7 @@ export function ContactSection({
                   <div className="space-y-2">
                     <Label
                       htmlFor="inquiry-name"
-                      className="block text-xs leading-snug font-medium tracking-[0.06em] break-words text-foreground/85 uppercase"
+                      className="block text-sm leading-snug font-medium break-words text-foreground"
                     >
                       Ваше имя *
                     </Label>
@@ -420,10 +439,11 @@ export function ContactSection({
                         }
                       }}
                       aria-invalid={Boolean(fieldErrors.name)}
-                      className="h-11 w-full min-w-0 rounded-sm border-input bg-[#0C0E12] px-3.5 text-sm placeholder:text-muted-foreground/70"
+                      aria-describedby={fieldErrors.name ? "inquiry-name-error" : undefined}
+                      className="h-11 w-full min-w-0 rounded-sm border-input bg-[#0C0E12] px-3.5 text-base placeholder:text-muted-foreground"
                     />
                     {fieldErrors.name && (
-                      <p className="text-xs text-destructive">
+                      <p id="inquiry-name-error" className="text-sm text-destructive">
                         {fieldErrors.name}
                       </p>
                     )}
@@ -432,7 +452,7 @@ export function ContactSection({
                   <div className="space-y-2">
                     <Label
                       htmlFor="inquiry-contact"
-                      className="block text-xs leading-snug font-medium tracking-[0.06em] break-words text-foreground/85 uppercase"
+                      className="block text-sm leading-snug font-medium break-words text-foreground"
                     >
                       Telegram, телефон или email *
                     </Label>
@@ -452,10 +472,11 @@ export function ContactSection({
                         }
                       }}
                       aria-invalid={Boolean(fieldErrors.contact)}
-                      className="h-11 w-full min-w-0 rounded-sm border-input bg-[#0C0E12] px-3.5 text-sm placeholder:text-muted-foreground/70"
+                      aria-describedby={fieldErrors.contact ? "inquiry-contact-error" : undefined}
+                      className="h-11 w-full min-w-0 rounded-sm border-input bg-[#0C0E12] px-3.5 text-base placeholder:text-muted-foreground"
                     />
                     {fieldErrors.contact && (
-                      <p className="text-xs text-destructive">
+                      <p id="inquiry-contact-error" className="text-sm text-destructive">
                         {fieldErrors.contact}
                       </p>
                     )}
@@ -465,7 +486,7 @@ export function ContactSection({
                 <div className="space-y-2">
                   <Label
                     htmlFor="inquiry-message"
-                    className="block text-xs leading-snug font-medium tracking-[0.06em] break-words text-foreground/85 uppercase"
+                    className="block text-sm leading-snug font-medium break-words text-foreground"
                   >
                     Кратко о задаче или ситуации
                   </Label>
@@ -485,10 +506,11 @@ export function ContactSection({
                       }
                     }}
                     aria-invalid={Boolean(fieldErrors.message)}
-                    className="min-h-28 w-full min-w-0 resize-y rounded-sm border-input bg-[#0C0E12] px-3.5 py-3 text-sm leading-relaxed break-words placeholder:text-muted-foreground/70"
+                    aria-describedby={fieldErrors.message ? "inquiry-message-error" : undefined}
+                    className="min-h-28 w-full min-w-0 resize-y rounded-sm border-input bg-[#0C0E12] px-3.5 py-3 text-base leading-relaxed break-words placeholder:text-muted-foreground"
                   />
                   {fieldErrors.message && (
-                    <p className="text-xs text-destructive">
+                    <p id="inquiry-message-error" className="text-sm text-destructive">
                       {fieldErrors.message}
                     </p>
                   )}
@@ -511,8 +533,9 @@ export function ContactSection({
                 </div>
 
                 <div className="space-y-2 pt-1">
-                  <label className="flex min-w-0 cursor-pointer items-start gap-3 text-xs leading-relaxed text-white/75">
+                  <label className="flex min-w-0 cursor-pointer items-start gap-3 text-sm leading-relaxed text-foreground/90">
                     <Checkbox
+                      id="inquiry-consent"
                       checked={consent}
                       onCheckedChange={(checked) => {
                         setConsent(Boolean(checked));
@@ -531,7 +554,7 @@ export function ContactSection({
                     </span>
                   </label>
                   {fieldErrors.consent && (
-                    <p className="text-xs text-destructive">
+                    <p id="inquiry-consent-error" className="text-sm text-destructive">
                       {fieldErrors.consent}
                     </p>
                   )}
@@ -550,7 +573,7 @@ export function ContactSection({
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-[#E4F56B] px-6 py-2.5 text-center font-sans text-[12px] leading-snug font-medium tracking-[0.08em] whitespace-normal text-[#141414] uppercase transition-colors duration-500 hover:bg-[#f3ff9a] disabled:opacity-60 lg:w-fit"
+                    className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-full bg-[#E4F56B] px-6 py-2.5 text-center font-sans text-sm leading-snug font-medium whitespace-normal text-[#141414] transition-colors duration-200 hover:bg-[#f3ff9a] disabled:cursor-not-allowed disabled:opacity-60 lg:w-fit"
                   >
                     {submitting ? (
                       <>
@@ -561,7 +584,7 @@ export function ContactSection({
                       <span>Написать лично</span>
                     )}
                   </button>
-                  <p className="mt-4 text-xs leading-relaxed break-words text-muted-foreground">
+                  <p className="mt-4 text-sm leading-relaxed break-words text-muted-foreground">
                     Запрос читается лично и остаётся в закрытом контуре.
                   </p>
                 </div>
@@ -572,19 +595,16 @@ export function ContactSection({
           <aside
             className={
               embedded
-                ? "flex min-w-0 flex-col gap-4 rounded-[28px] border border-white/10 bg-black/45 p-5 text-[#f4f4f2] backdrop-blur-xl lg:col-span-2 lg:p-8"
+                ? "flex min-w-0 flex-col gap-4 rounded-[28px] border border-white/12 bg-black/75 p-5 text-[#f4f4f2] backdrop-blur-md lg:col-span-2 lg:p-8"
                 : "flex min-w-0 flex-col justify-between gap-6 rounded-2xl border border-white/12 bg-[#151515] p-6 text-[#f4f4f2] sm:p-10 lg:col-span-5"
             }
           >
             <div>
-              <p className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.18em] text-[#E4F56B] uppercase">
-                <span className="size-1.5 rounded-full bg-[#E4F56B]" />
-                Прямая связь
-              </p>
+              <p className="text-sm text-[#E4F56B]">Прямая связь</p>
               <h3 className="mt-3 font-serif text-3xl font-medium text-[#f4f4f2]">
                 Контакты Андрея Акаши
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-[#9b9b9b]">
+              <p className="mt-3 text-base leading-relaxed text-muted-foreground">
                 Если удобнее начать с короткого личного сообщения или звонка —
                 выберите прямой канал.
               </p>
@@ -601,7 +621,7 @@ export function ContactSection({
                       <Send className="size-4" />
                     </span>
                     <div>
-                      <p className="font-mono text-[10px] tracking-[0.16em] text-[#9b9b9b] uppercase">
+                      <p className="text-sm text-muted-foreground">
                         Telegram (основной канал)
                       </p>
                       <p className="mt-0.5 text-base font-medium text-[#f4f4f2] group-hover:text-[#E4F56B]">
@@ -621,10 +641,10 @@ export function ContactSection({
                       <Phone className="size-4" />
                     </span>
                     <div>
-                      <p className="font-mono text-[10px] tracking-[0.16em] text-[#9b9b9b] uppercase">
+                      <p className="text-sm text-muted-foreground">
                         Беларусь
                       </p>
-                      <p className="mt-0.5 font-mono text-sm text-[#f4f4f2] group-hover:text-[#E4F56B]">
+                      <p className="mt-0.5 text-base text-[#f4f4f2] transition-colors duration-200 group-hover:text-[#E4F56B]">
                         {SITE_META.contacts.phoneByDisplay}
                       </p>
                     </div>
@@ -641,10 +661,10 @@ export function ContactSection({
                       <Phone className="size-4" />
                     </span>
                     <div>
-                      <p className="font-mono text-[10px] tracking-[0.16em] text-[#9b9b9b] uppercase">
+                      <p className="text-sm text-muted-foreground">
                         Россия
                       </p>
-                      <p className="mt-0.5 font-mono text-sm text-[#f4f4f2] group-hover:text-[#E4F56B]">
+                      <p className="mt-0.5 text-base text-[#f4f4f2] transition-colors duration-200 group-hover:text-[#E4F56B]">
                         {SITE_META.contacts.phoneRuDisplay}
                       </p>
                     </div>
@@ -654,8 +674,8 @@ export function ContactSection({
               </div>
             </div>
 
-            <div className="border-t border-white/10 pt-5 text-xs leading-relaxed text-[#9b9b9b]">
-              <p className="font-mono text-[10px] tracking-[0.16em] text-[#E4F56B] uppercase">
+            <div className="border-t border-white/10 pt-5 text-sm leading-relaxed text-muted-foreground">
+              <p className="text-sm text-[#E4F56B]">
                 Ритм ответа
               </p>
               <p className="mt-2">
