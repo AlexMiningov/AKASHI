@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Phone, Send } from "lucide-react";
 import { ContactSection } from "@/components/contact-section";
+import { MarkA } from "@/components/mark-a";
 import { scrollToId, SmoothScroll } from "@/components/smooth-scroll";
 import { Starfield } from "@/components/starfield";
 import {
@@ -103,13 +104,7 @@ export function ProfilePage() {
           data-settle
           className={`${card} flex items-center gap-4 md:col-start-2 md:row-start-1 md:flex-col md:items-start md:justify-end md:gap-6 md:border-0 md:bg-transparent md:p-0 md:shadow-none md:backdrop-blur-none`}
         >
-          <Image
-            src="/images/portrait.webp"
-            alt="Андрей Акаши"
-            width={84}
-            height={84}
-            className="size-[72px] shrink-0 rounded-full object-cover object-[center_18%] md:hidden"
-          />
+          <MarkA className="size-[72px] shrink-0 text-[#E4F56B] md:size-[104px]" />
           <div className="min-w-0">
             <h1 className="font-serif text-[1.65rem] leading-none font-medium tracking-[-0.03em] md:text-5xl md:leading-[0.95] lg:text-6xl xl:text-7xl">
               {SITE_META.brandName}
