@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Phone, Send } from "lucide-react";
 import { ContactSection } from "@/components/contact-section";
+import { scrollToId, SmoothScroll } from "@/components/smooth-scroll";
 import {
   CONFIDENTIALITY_PILLARS,
   DIRECTIONS,
@@ -25,15 +26,55 @@ export function ProfilePage() {
   const [format, setFormat] = useState<InquiryFormatValue>("diagnostic");
   const [openDirection, setOpenDirection] = useState(DIRECTIONS[0].id);
 
+  const portraitRef = useRef<HTMLDivElement>(null);
+  const stackRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return;
+
+    const settle = () => {
+      const portrait = portraitRef.current;
+      if (portrait) {
+        const shift = Math.min(window.scrollY * 0.12, 140);
+        portrait.style.transform = `translate3d(0, ${shift}px, 0) scale(1.08)`;
+      }
+
+      const cards = stackRef.current?.querySelectorAll<HTMLElement>("[data-settle]") ?? [];
+      const view = window.innerHeight;
+      cards.forEach((card) => {
+        const rect = card.getBoundingClientRect();
+        const enter = Math.min(1, Math.max(0, (view - rect.top) / 220));
+        const leave = Math.min(1, Math.max(0, -rect.top / 180));
+        const opacity = enter * (1 - leave * 0.42);
+        const scale = 1 - leave * 0.05;
+        const rise = (1 - enter) * 32;
+        card.style.opacity = opacity.toFixed(3);
+        card.style.transform = `translate3d(0, ${rise.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+      });
+    };
+
+    settle();
+    const lenis = window.__akashiLenis;
+    if (lenis) {
+      lenis.on("scroll", settle);
+      return () => lenis.off("scroll", settle);
+    }
+
+    window.addEventListener("scroll", settle, { passive: true });
+    return () => window.removeEventListener("scroll", settle);
+  }, []);
+
   const chooseFormat = (id: FormatId) => {
     setFormat(id);
     if (id === "partnership") setDirection("partnership");
-    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    scrollToId("contact");
   };
 
   return (
     <div className="relative min-h-screen bg-[#070707] text-white">
-      <div className="pointer-events-none fixed inset-0">
+      <SmoothScroll />
+      <div ref={portraitRef} className="pointer-events-none fixed inset-0 origin-center">
         <Image
           src="/images/portrait.webp"
           alt=""
@@ -45,8 +86,11 @@ export function ProfilePage() {
         <div className="absolute inset-0 bg-gradient-to-b from-black/25 via-black/72 to-black" />
       </div>
 
-      <main className="relative mx-auto flex w-full max-w-[460px] flex-col gap-3 px-4 py-6 sm:py-10">
-        <section className={`${card} flex items-center gap-4`}>
+      <main
+        ref={stackRef}
+        className="relative mx-auto flex w-full max-w-[460px] flex-col gap-3 px-4 py-6 sm:py-10"
+      >
+        <section data-settle className={`${card} flex items-center gap-4`}>
           <Image
             src="/images/portrait.webp"
             alt="Андрей Акаши"
@@ -64,7 +108,10 @@ export function ProfilePage() {
           </div>
         </section>
 
-        <section className="overflow-hidden rounded-[28px] border border-white/10 bg-black/30 shadow-[0_16px_50px_rgba(0,0,0,0.28)]">
+        <section
+          data-settle
+          className="overflow-hidden rounded-[28px] border border-white/10 bg-black/30 shadow-[0_16px_50px_rgba(0,0,0,0.28)]"
+        >
           <div className="relative aspect-[4/5]">
             <Image
               src="/images/portrait.webp"
@@ -81,13 +128,13 @@ export function ProfilePage() {
           </div>
         </section>
 
-        <section id="approach" className={card}>
+        <section id="approach" data-settle className={card}>
           <p className="text-[11px] tracking-[0.16em] text-white/40 uppercase">Деятельность</p>
           <p className="mt-3 text-[15px] leading-[1.65] text-white/85">{SITE_META.heroSubtitle}</p>
           <p className="mt-3 text-sm leading-[1.7] text-white/55">{SITE_META.keyPrinciple}</p>
         </section>
 
-        <section id="directions" className={card}>
+        <section id="directions" data-settle className={card}>
           <p className="text-[11px] tracking-[0.16em] text-white/40 uppercase">
             Одна оптика — три масштаба
           </p>
@@ -123,7 +170,7 @@ export function ProfilePage() {
           </div>
         </section>
 
-        <section className={card}>
+        <section data-settle className={card}>
           <p className="text-[11px] tracking-[0.16em] text-white/40 uppercase">Как мы работаем</p>
           <ol className="mt-4 space-y-4">
             {PROCESS_STEPS.map((step) => (
@@ -138,7 +185,7 @@ export function ProfilePage() {
           </ol>
         </section>
 
-        <section id="formats" className={card}>
+        <section id="formats" data-settle className={card}>
           <p className="text-[11px] tracking-[0.16em] text-white/40 uppercase">Форматы</p>
           <div className="mt-4 flex flex-col gap-2">
             {FORMATS.map((item) => (
@@ -157,7 +204,7 @@ export function ProfilePage() {
           </div>
         </section>
 
-        <section id="confidentiality" className={card}>
+        <section id="confidentiality" data-settle className={card}>
           <p className="text-[11px] tracking-[0.16em] text-white/40 uppercase">Закрытый контур</p>
           <p className="mt-3 text-sm leading-relaxed text-white/60">
             Имена, архитектура компаний и личные переходы не публикуются. По запросу
@@ -173,7 +220,7 @@ export function ProfilePage() {
           </ul>
         </section>
 
-        <section className={`${card} flex items-center justify-between gap-3`}>
+        <section data-settle className={`${card} flex items-center justify-between gap-3`}>
           <div>
             <p className="font-serif text-2xl leading-tight font-medium tracking-[-0.03em]">
               Напишите лично
@@ -188,6 +235,7 @@ export function ProfilePage() {
           </a>
         </section>
 
+        <div data-settle>
         <ContactSection
           embedded
           direction={direction}
@@ -195,8 +243,9 @@ export function ProfilePage() {
           onDirectionChange={setDirection}
           onFormatChange={setFormat}
         />
+        </div>
 
-        <section className={`${card} text-center`}>
+        <section data-settle className={`${card} text-center`}>
           <p className="font-serif text-3xl font-medium tracking-[-0.03em]">Связаться</p>
           <div className="mt-4 flex items-center justify-center gap-3">
             <a
