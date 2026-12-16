@@ -4,13 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Phone, Send } from "lucide-react";
 import { ContactSection } from "@/components/contact-section";
+import { ProcessScene } from "@/components/process-scene";
 import { scrollToId, SmoothScroll } from "@/components/smooth-scroll";
 import { Starfield } from "@/components/starfield";
 import {
   CONFIDENTIALITY_PILLARS,
   DIRECTIONS,
   FORMATS,
-  PROCESS_STEPS,
   RESULTS,
   SITE_META,
   type FormatId,
@@ -209,28 +209,7 @@ export function ProfilePage() {
           </div>
         </section>
 
-        <section
-          data-settle
-          className={`${card} lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none lg:backdrop-blur-none`}
-        >
-          <p className="text-sm text-muted-foreground">Как я работаю</p>
-          <ol className="mt-4 space-y-4 lg:mt-8 lg:grid lg:grid-cols-3 lg:gap-4 lg:space-y-0">
-            {PROCESS_STEPS.map((step) => (
-              <li
-                key={step.index}
-                className="lg:rounded-[28px] lg:border lg:border-white/12 lg:bg-black/75 lg:p-6 lg:backdrop-blur-md"
-              >
-                <p className="text-sm font-medium lg:font-serif lg:text-2xl lg:tracking-[-0.03em]">
-                  <span className="mr-2 text-[#E4F56B]">{step.index}</span>
-                  {step.title}
-                </p>
-                <p className="mt-1 text-sm leading-relaxed text-muted-foreground lg:mt-4">
-                  {step.description}
-                </p>
-              </li>
-            ))}
-          </ol>
-        </section>
+        <ProcessScene />
 
         <section
           id="formats"
