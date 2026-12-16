@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Menu, Phone, Send } from "lucide-react";
+import { ArrowUpRight, Menu } from "lucide-react";
+import { PhoneIcon, TelegramIcon } from "@/components/contact-icons";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -43,9 +44,9 @@ export function SiteHeader({ onBookDiagnostic }: SiteHeaderProps) {
       <div className="mx-auto flex h-18 max-w-6xl items-center justify-between px-5 sm:px-8">
         <a
           href="#top"
-          className="group inline-flex items-center gap-3 text-foreground transition-colors hover:text-[#E4F56B]"
+          className="group inline-flex items-center gap-3 text-foreground transition-colors hover:text-[#D7BC8A]"
         >
-          <span className="inline-block size-1.5 rounded-full bg-[#E4F56B]" />
+          <span className="inline-block size-1.5 rounded-full bg-[#D7BC8A]" />
           <span className="font-sans text-base font-medium tracking-[-0.02em]">
             {SITE_META.brandName}
           </span>
@@ -70,7 +71,7 @@ export function SiteHeader({ onBookDiagnostic }: SiteHeaderProps) {
           <Button
             type="button"
             onClick={onBookDiagnostic}
-            className="h-9 rounded-full bg-[#E4F56B] px-4 text-xs font-medium text-[#141414] hover:bg-[#f3ff9a]"
+            className="h-9 rounded-full bg-[#D7BC8A] px-4 text-xs font-medium text-[#141414] hover:bg-[#E6D0A4]"
           >
             Назначить диагностику
           </Button>
@@ -109,7 +110,7 @@ export function SiteHeader({ onBookDiagnostic }: SiteHeaderProps) {
                     key={item.href}
                     href={item.href}
                     onClick={() => setMobileOpen(false)}
-                    className="flex items-center justify-between py-3.5 text-sm text-foreground/90 transition-colors hover:text-[#E4F56B]"
+                    className="flex items-center justify-between py-3.5 text-sm text-foreground/90 transition-colors hover:text-[#D7BC8A]"
                   >
                     <span>{item.label}</span>
                     <ArrowUpRight className="size-3.5 text-muted-foreground" />
@@ -121,7 +122,7 @@ export function SiteHeader({ onBookDiagnostic }: SiteHeaderProps) {
                 <Button
                   type="button"
                   onClick={handleMobileBook}
-                  className="h-10 w-full rounded-full bg-[#E4F56B] text-xs font-medium text-[#141414] hover:bg-[#f3ff9a]"
+                  className="h-10 w-full rounded-full bg-[#D7BC8A] text-xs font-medium text-[#141414] hover:bg-[#E6D0A4]"
                 >
                   Назначить диагностику
                 </Button>
@@ -131,23 +132,23 @@ export function SiteHeader({ onBookDiagnostic }: SiteHeaderProps) {
                     href={SITE_META.contacts.telegramUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center gap-2.5 text-foreground/90 hover:text-[#E4F56B]"
+                    className="flex items-center gap-2.5 text-foreground/90 hover:text-[#D7BC8A]"
                   >
-                    <Send className="size-3.5 text-[#E4F56B]" />
+                    <TelegramIcon className="size-4 text-[#D7BC8A]" />
                     <span>Telegram: {SITE_META.contacts.telegramHandle}</span>
                   </a>
                   <a
                     href={SITE_META.contacts.phoneByHref}
                     className="flex items-center gap-2.5 hover:text-foreground"
                   >
-                    <Phone className="size-3.5 text-[#E4F56B]" />
+                    <PhoneIcon className="size-4 text-[#D7BC8A]" />
                     <span>BY: {SITE_META.contacts.phoneByDisplay}</span>
                   </a>
                   <a
                     href={SITE_META.contacts.phoneRuHref}
                     className="flex items-center gap-2.5 hover:text-foreground"
                   >
-                    <Phone className="size-3.5 text-[#E4F56B]" />
+                    <PhoneIcon className="size-4 text-[#D7BC8A]" />
                     <span>RU: {SITE_META.contacts.phoneRuDisplay}</span>
                   </a>
                 </div>

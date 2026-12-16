@@ -42,11 +42,11 @@ export function DirectionsSection({
                 onClick={() => onActiveDirectionChange(dir.id)}
                 className={`rounded-2xl border p-6 text-left transition-colors duration-500 ${
                   selected
-                    ? "border-[#E4F56B]/70 bg-[#171717]"
+                    ? "border-[#D7BC8A]/70 bg-[#171717]"
                     : "border-white/12 bg-[#141414] hover:border-white/25"
                 }`}
               >
-                <span className="font-mono text-sm text-[#E4F56B]">{dir.index}</span>
+                <span className="font-mono text-sm text-[#D7BC8A]">{dir.index}</span>
                 <span className="mt-8 block font-serif text-2xl font-medium tracking-[-0.02em] text-[#f4f4f2]">
                   {dir.shortTitle}
                 </span>
@@ -70,7 +70,7 @@ export function DirectionsSection({
                 <button
                   type="button"
                   onClick={() => onSelectDirectionForInquiry(dir.id)}
-                  className="mt-7 inline-flex h-11 items-center rounded-full bg-[#E4F56B] px-5 text-[13px] font-medium text-[#141414] transition-colors duration-500 hover:bg-[#f3ff9a]"
+                  className="mt-7 inline-flex h-11 items-center rounded-full bg-[#D7BC8A] px-5 text-[13px] font-medium text-[#141414] transition-colors duration-500 hover:bg-[#E6D0A4]"
                 >
                   {dir.ctaLabel}
                 </button>
@@ -79,7 +79,7 @@ export function DirectionsSection({
                 {dir.services.map((service, idx) => (
                   <div key={service.title} className="border-t border-white/10 py-5 first:border-t-0 first:pt-0">
                     <div className="flex items-baseline gap-3">
-                      <span className="font-mono text-[11px] text-[#E4F56B]">
+                      <span className="font-mono text-[11px] text-[#D7BC8A]">
                         {dir.index}.{idx + 1}
                       </span>
                       <h4 className="font-serif text-xl font-medium text-[#f4f4f2]">

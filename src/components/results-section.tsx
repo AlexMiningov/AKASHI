@@ -23,7 +23,7 @@ export function ResultsSection() {
               key={item.index}
               className="rounded-2xl border border-white/12 bg-[#151515] p-6 sm:p-8"
             >
-              <span className="font-mono text-sm text-[#E4F56B]">{item.index}</span>
+              <span className="font-mono text-sm text-[#D7BC8A]">{item.index}</span>
               <h3 className="mt-8 font-serif text-2xl font-medium tracking-[-0.02em] text-[#f4f4f2]">
                 {item.title}
               </h3>

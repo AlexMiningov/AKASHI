@@ -42,7 +42,7 @@ export function ProcessScene() {
         if (!node) return;
         const local = place - index;
         const on = local >= -0.18 && local < 0.82;
-        node.style.backgroundColor = on ? "#E4F56B" : "rgba(255,255,255,0.28)";
+        node.style.backgroundColor = on ? "#D7BC8A" : "rgba(255,255,255,0.28)";
       });
 
       if (glowRef.current) {
@@ -89,7 +89,7 @@ export function ProcessScene() {
             className="pointer-events-none absolute inset-0 opacity-20 motion-reduce:opacity-30"
             style={{
               background:
-                "radial-gradient(ellipse at 30% 55%, rgba(228,245,107,0.42), transparent 62%)",
+                "radial-gradient(ellipse at 30% 55%, rgba(215, 188, 138, 0.55), transparent 62%)",
             }}
           />
           <div className="relative">
@@ -103,7 +103,7 @@ export function ProcessScene() {
                   }}
                   className={
                     index === 0
-                      ? "h-0.5 w-8 rounded-full bg-[#E4F56B]"
+                      ? "h-0.5 w-8 rounded-full bg-[#D7BC8A]"
                       : "h-0.5 w-8 rounded-full bg-white/25"
                   }
                 />
@@ -124,7 +124,7 @@ export function ProcessScene() {
                   }
                 >
                   <p className="font-serif text-[2rem] leading-[0.95] font-medium tracking-[-0.04em] text-white md:text-5xl lg:text-6xl">
-                    <span className="mr-3 text-[#E4F56B]">{step.index}</span>
+                    <span className="mr-3 text-[#D7BC8A]">{step.index}</span>
                     {step.title}
                   </p>
                   <p className="mt-4 max-w-xl text-base leading-relaxed text-white/80 md:text-lg">

@@ -36,7 +36,7 @@ export function SiteFooter() {
             </p>
             <a
               href="#contact"
-              className="mt-5 inline-flex text-[13px] font-medium text-[#E4F56B] underline decoration-[#E4F56B]/40 underline-offset-4"
+              className="mt-5 inline-flex text-[13px] font-medium text-[#D7BC8A] underline decoration-[#D7BC8A]/40 underline-offset-4"
             >
               Написать лично
             </a>
@@ -45,7 +45,7 @@ export function SiteFooter() {
             <ul className="space-y-2">
               {NAV_LINKS.map((item) => (
                 <li key={item.href}>
-                  <a href={item.href} className="text-sm text-[#cfcfcf] hover:text-[#E4F56B]">
+                  <a href={item.href} className="text-sm text-[#cfcfcf] hover:text-[#D7BC8A]">
                     {item.label}
                   </a>
                 </li>
@@ -61,7 +61,7 @@ export function SiteFooter() {
                   className="flex items-baseline justify-between gap-4 text-sm"
                 >
                   <span className="text-[#9b9b9b]">{item.label}</span>
-                  <span className="text-[#f4f4f2] hover:text-[#E4F56B]">{item.value}</span>
+                  <span className="text-[#f4f4f2] hover:text-[#D7BC8A]">{item.value}</span>
                 </a>
               </li>
             ))}
@@ -70,7 +70,7 @@ export function SiteFooter() {
         <p className="pt-6 text-xs text-[#9b9b9b]">{SITE_META.roles.join(" · ")}</p>
         <p className="mt-6 font-serif text-[16vw] leading-[0.84] font-medium tracking-[-0.045em] text-[#f4f4f2]">
           Андрей
-          <span className="block text-[#E4F56B]">Акаши</span>
+          <span className="block text-[#D7BC8A]">Акаши</span>
         </p>
       </div>
     </footer>

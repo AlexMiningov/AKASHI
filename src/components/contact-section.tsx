@@ -8,10 +8,9 @@ import {
   Copy,
   Loader2,
   Lock,
-  Phone,
   RotateCcw,
-  Send,
 } from "lucide-react";
+import { PhoneIcon, TelegramIcon } from "@/components/contact-icons";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -65,7 +64,7 @@ function ChoiceCards<T extends string>({
               key={opt.value}
               className={
                 selected
-                  ? "flex cursor-pointer items-start gap-3 rounded-xl border border-[#E4F56B] bg-[#E4F56B]/12 px-3.5 py-3 text-sm leading-snug text-white"
+                  ? "flex cursor-pointer items-start gap-3 rounded-xl border border-[#D7BC8A] bg-[#D7BC8A]/12 px-3.5 py-3 text-sm leading-snug text-white"
                   : "flex cursor-pointer items-start gap-3 rounded-xl border border-white/12 bg-[#0C0E12] px-3.5 py-3 text-sm leading-snug text-white/85 hover:border-white/30"
               }
             >
@@ -75,7 +74,7 @@ function ChoiceCards<T extends string>({
                 value={opt.value}
                 checked={selected}
                 onChange={() => onChange(opt.value)}
-                className="mt-1 size-4 shrink-0 accent-[#E4F56B] focus-visible:outline-none"
+                className="mt-1 size-4 shrink-0 accent-[#D7BC8A] focus-visible:outline-none"
               />
               <span className="min-w-0 flex-1 text-base leading-snug break-words">{opt.label}</span>
             </label>
@@ -234,13 +233,13 @@ export function ContactSection({
     >
       <div className={embedded ? "flex flex-col gap-3" : "mx-auto max-w-6xl px-5 sm:px-8"}>
         {embedded ? null : (
-          <div className="rounded-[2rem] bg-[#E4F56B] px-6 py-12 text-[#141414] sm:px-12 sm:py-16">
+          <div className="rounded-[2rem] bg-[#D7BC8A] px-6 py-12 text-[#141414] sm:px-12 sm:py-16">
             <h2 className="max-w-xl font-serif text-4xl leading-[1.05] font-medium tracking-[-0.03em] sm:text-6xl">
               Начну с установочной диагностики
             </h2>
             <a
               href="#inquiry-form"
-              className="mt-8 inline-flex h-11 items-center rounded-full bg-[#141414] px-6 text-[13px] font-medium text-[#E4F56B]"
+              className="mt-8 inline-flex h-11 items-center rounded-full bg-[#141414] px-6 text-[13px] font-medium text-[#D7BC8A]"
             >
               Назначить диагностику
             </a>
@@ -287,7 +286,7 @@ export function ContactSection({
                 <div className="flex items-start gap-3.5">
                   <CheckCircle2 className="mt-0.5 size-6 shrink-0 text-brass" />
                   <div>
-                    <p className="text-sm text-[#E4F56B]">
+                    <p className="text-sm text-[#D7BC8A]">
                       Заявка оформлена · {submitted.referenceId}
                     </p>
                     <h3 className="mt-1.5 font-serif text-3xl font-normal text-foreground">
@@ -335,9 +334,9 @@ export function ContactSection({
                     href={telegramShareHref}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#E4F56B] px-5 py-2.5 text-center text-sm leading-snug font-medium whitespace-normal text-[#141414] transition-colors duration-200 hover:bg-[#f3ff9a]"
+                    className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#D7BC8A] px-5 py-2.5 text-center text-sm leading-snug font-medium whitespace-normal text-[#141414] transition-colors duration-200 hover:bg-[#E6D0A4]"
                   >
-                    <Send className="size-3.5 shrink-0" />
+                    <TelegramIcon className="size-4 shrink-0" />
                     <span>
                       {submitted.delivered === "telegram"
                         ? "Открыть Telegram @Andrey_akashi"
@@ -348,11 +347,11 @@ export function ContactSection({
                   <button
                     type="button"
                     onClick={handleCopyBrief}
-                    className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-white/15 bg-transparent px-5 py-2.5 text-center text-sm leading-snug font-medium whitespace-normal text-white transition-colors duration-200 hover:border-[#E4F56B]/60"
+                    className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-white/15 bg-transparent px-5 py-2.5 text-center text-sm leading-snug font-medium whitespace-normal text-white transition-colors duration-200 hover:border-[#D7BC8A]/60"
                   >
                     {copied ? (
                       <>
-                        <Check className="size-3.5 shrink-0 text-[#E4F56B]" />
+                        <Check className="size-3.5 shrink-0 text-[#D7BC8A]" />
                         <span>Скопировано</span>
                       </>
                     ) : (
@@ -546,7 +545,7 @@ export function ContactSection({
                           }));
                         }
                       }}
-                      className="mt-0.5 border-white/30 data-checked:border-[#E4F56B] data-checked:bg-[#E4F56B] data-checked:text-[#141414]"
+                      className="mt-0.5 border-white/30 data-checked:border-[#D7BC8A] data-checked:bg-[#D7BC8A] data-checked:text-[#141414]"
                     />
                     <span className="min-w-0 flex-1 break-words">
                       Подтверждаю отправку запроса лично Андрею Акаши для
@@ -573,7 +572,7 @@ export function ContactSection({
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-full bg-[#E4F56B] px-6 py-2.5 text-center font-sans text-sm leading-snug font-medium whitespace-normal text-[#141414] transition-colors duration-200 hover:bg-[#f3ff9a] disabled:cursor-not-allowed disabled:opacity-60 lg:w-fit"
+                    className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-full bg-[#D7BC8A] px-6 py-2.5 text-center font-sans text-sm leading-snug font-medium whitespace-normal text-[#141414] transition-colors duration-200 hover:bg-[#E6D0A4] disabled:cursor-not-allowed disabled:opacity-60 lg:w-fit"
                   >
                     {submitting ? (
                       <>
@@ -600,7 +599,7 @@ export function ContactSection({
             }
           >
             <div>
-              <p className="text-sm text-[#E4F56B]">Прямая связь</p>
+              <p className="text-sm text-[#D7BC8A]">Прямая связь</p>
               <h3 className="mt-3 font-serif text-3xl font-medium text-[#f4f4f2]">
                 Контакты Андрея Акаши
               </h3>
@@ -617,14 +616,14 @@ export function ContactSection({
                   className="group flex items-center justify-between py-4 transition-colors"
                 >
                   <div className="flex items-center gap-3.5">
-                    <span className="flex size-9 items-center justify-center border border-brass/35 bg-brass/10 text-brass">
-                      <Send className="size-4" />
+                    <span className="grid size-8 shrink-0 place-items-center text-[#D7BC8A]">
+                      <TelegramIcon className="size-8" />
                     </span>
                     <div>
                       <p className="text-sm text-muted-foreground">
                         Telegram (основной канал)
                       </p>
-                      <p className="mt-0.5 text-base font-medium text-[#f4f4f2] group-hover:text-[#E4F56B]">
+                      <p className="mt-0.5 text-base font-medium text-[#f4f4f2] group-hover:text-[#D7BC8A]">
                         {SITE_META.contacts.telegramHandle}
                       </p>
                     </div>
@@ -637,14 +636,14 @@ export function ContactSection({
                   className="group flex items-center justify-between py-4 transition-colors"
                 >
                   <div className="flex items-center gap-3.5">
-                    <span className="flex size-9 items-center justify-center border border-white/15 text-[#E4F56B]">
-                      <Phone className="size-4" />
+                    <span className="grid size-8 shrink-0 place-items-center rounded-full border border-[#D7BC8A]/50 text-[#D7BC8A]">
+                      <PhoneIcon className="size-[18px]" />
                     </span>
                     <div>
                       <p className="text-sm text-muted-foreground">
                         Беларусь
                       </p>
-                      <p className="mt-0.5 text-base text-[#f4f4f2] transition-colors duration-200 group-hover:text-[#E4F56B]">
+                      <p className="mt-0.5 text-base text-[#f4f4f2] transition-colors duration-200 group-hover:text-[#D7BC8A]">
                         {SITE_META.contacts.phoneByDisplay}
                       </p>
                     </div>
@@ -657,14 +656,14 @@ export function ContactSection({
                   className="group flex items-center justify-between py-4 transition-colors"
                 >
                   <div className="flex items-center gap-3.5">
-                    <span className="flex size-9 items-center justify-center border border-white/15 text-[#E4F56B]">
-                      <Phone className="size-4" />
+                    <span className="grid size-8 shrink-0 place-items-center rounded-full border border-[#D7BC8A]/50 text-[#D7BC8A]">
+                      <PhoneIcon className="size-[18px]" />
                     </span>
                     <div>
                       <p className="text-sm text-muted-foreground">
                         Россия
                       </p>
-                      <p className="mt-0.5 text-base text-[#f4f4f2] transition-colors duration-200 group-hover:text-[#E4F56B]">
+                      <p className="mt-0.5 text-base text-[#f4f4f2] transition-colors duration-200 group-hover:text-[#D7BC8A]">
                         {SITE_META.contacts.phoneRuDisplay}
                       </p>
                     </div>
@@ -675,7 +674,7 @@ export function ContactSection({
             </div>
 
             <div className="border-t border-white/10 pt-5 text-sm leading-relaxed text-muted-foreground">
-              <p className="text-sm text-[#E4F56B]">
+              <p className="text-sm text-[#D7BC8A]">
                 Ритм ответа
               </p>
               <p className="mt-2">

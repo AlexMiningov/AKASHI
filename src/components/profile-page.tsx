@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { Phone, Send } from "lucide-react";
+import { PhoneIcon, TelegramIcon } from "@/components/contact-icons";
 import { ContactSection } from "@/components/contact-section";
 import { ProcessScene } from "@/components/process-scene";
 import { scrollToId, SmoothScroll } from "@/components/smooth-scroll";
@@ -158,7 +158,7 @@ export function ProfilePage() {
           </p>
           <a
             href="#contact"
-            className="mt-8 hidden h-11 cursor-pointer items-center rounded-full bg-[#E4F56B] px-5 text-sm font-medium text-[#141414] transition-colors duration-200 hover:bg-[#f3ff9a] md:inline-flex"
+            className="mt-8 hidden h-11 cursor-pointer items-center rounded-full bg-[#D7BC8A] px-5 text-sm font-medium text-[#141414] transition-colors duration-200 hover:bg-[#E6D0A4] md:inline-flex"
           >
             Напишите лично
           </a>
@@ -187,7 +187,7 @@ export function ProfilePage() {
                     className="flex min-h-11 w-full min-w-0 cursor-pointer items-center justify-between gap-3 px-4 py-3 text-left lg:pointer-events-none lg:px-0 lg:py-0"
                   >
                     <span className="min-w-0 text-sm font-medium break-words lg:font-serif lg:text-2xl lg:leading-tight lg:tracking-[-0.03em]">
-                      <span className="mr-2 hidden text-sm text-[#E4F56B] lg:inline">{dir.index}</span>
+                      <span className="mr-2 hidden text-sm text-[#D7BC8A] lg:inline">{dir.index}</span>
                       {dir.shortTitle}
                     </span>
                     <span className="text-muted-foreground lg:hidden">{open ? "–" : "+"}</span>
@@ -223,10 +223,10 @@ export function ProfilePage() {
                 key={item.id}
                 type="button"
                 onClick={() => chooseFormat(item.id)}
-                className="cursor-pointer rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-left transition-colors duration-200 hover:border-[#E4F56B]/70 lg:rounded-[28px] lg:bg-black/75 lg:p-6 lg:backdrop-blur-md"
+                className="cursor-pointer rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-left transition-colors duration-200 hover:border-[#D7BC8A]/70 lg:rounded-[28px] lg:bg-black/75 lg:p-6 lg:backdrop-blur-md"
               >
                 <span className="block text-sm font-medium lg:font-serif lg:text-2xl lg:tracking-[-0.03em]">
-                  <span className="mr-2 hidden text-sm text-[#E4F56B] lg:inline">{item.index}</span>
+                  <span className="mr-2 hidden text-sm text-[#D7BC8A] lg:inline">{item.index}</span>
                   {item.title}
                 </span>
                 <span className="mt-1 block text-sm text-muted-foreground lg:mt-3">
@@ -263,7 +263,7 @@ export function ProfilePage() {
                 key={item.index}
                 className="rounded-[28px] border border-white/12 bg-black/75 p-6 backdrop-blur-md"
               >
-                <span className="text-sm text-[#E4F56B]">{item.index}</span>
+                <span className="text-sm text-[#D7BC8A]">{item.index}</span>
                 <h3 className="mt-6 font-serif text-2xl font-medium tracking-[-0.02em]">{item.title}</h3>
                 <p className="mt-3 text-base leading-relaxed text-muted-foreground">{item.description}</p>
               </article>
@@ -288,7 +288,7 @@ export function ProfilePage() {
                 className="lg:rounded-[28px] lg:border lg:border-white/12 lg:bg-black/75 lg:p-6 lg:backdrop-blur-md"
               >
                 <p className="text-sm font-medium lg:font-serif lg:text-2xl lg:tracking-[-0.03em]">
-                  <span className="mr-2 hidden text-sm text-[#E4F56B] lg:inline">{pillar.index}</span>
+                  <span className="mr-2 hidden text-sm text-[#D7BC8A] lg:inline">{pillar.index}</span>
                   {pillar.title}
                 </p>
                 <p className="mt-1 text-sm leading-relaxed text-muted-foreground lg:mt-4">
@@ -308,7 +308,7 @@ export function ProfilePage() {
           </div>
           <a
             href="#contact"
-            className="inline-flex h-11 cursor-pointer items-center rounded-full bg-[#E4F56B] px-4 text-sm font-medium text-[#141414] transition-colors duration-200 hover:bg-[#f3ff9a]"
+            className="inline-flex h-11 cursor-pointer items-center rounded-full bg-[#D7BC8A] px-4 text-sm font-medium text-[#141414] transition-colors duration-200 hover:bg-[#E6D0A4]"
           >
             Открыть
           </a>
@@ -332,23 +332,23 @@ export function ProfilePage() {
               target="_blank"
               rel="noreferrer"
               aria-label="Telegram"
-              className="grid size-11 cursor-pointer place-items-center rounded-full border border-white/15 text-foreground/80 transition-colors duration-200 hover:text-[#E4F56B]"
+              className="grid size-11 cursor-pointer place-items-center rounded-full border border-white/15 text-foreground/80 transition-colors duration-200 hover:text-[#D7BC8A]"
             >
-              <Send className="size-4" />
+              <TelegramIcon className="size-5" />
             </a>
             <a
               href={SITE_META.contacts.phoneByHref}
               aria-label="Телефон в Беларуси"
-              className="grid size-11 cursor-pointer place-items-center rounded-full border border-white/15 text-foreground/80 transition-colors duration-200 hover:text-[#E4F56B]"
+              className="grid size-11 cursor-pointer place-items-center rounded-full border border-white/15 text-foreground/80 transition-colors duration-200 hover:text-[#D7BC8A]"
             >
-              <Phone className="size-4" />
+              <PhoneIcon className="size-[18px]" />
             </a>
             <a
               href={SITE_META.contacts.phoneRuHref}
               aria-label="Телефон в России"
-              className="grid size-11 cursor-pointer place-items-center rounded-full border border-white/15 text-foreground/80 transition-colors duration-200 hover:text-[#E4F56B]"
+              className="grid size-11 cursor-pointer place-items-center rounded-full border border-white/15 text-foreground/80 transition-colors duration-200 hover:text-[#D7BC8A]"
             >
-              <Phone className="size-4" />
+              <PhoneIcon className="size-[18px]" />
             </a>
           </div>
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">

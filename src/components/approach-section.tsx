@@ -29,7 +29,7 @@ export function ApproachSection() {
           <div className="pointer-events-none absolute top-8 bottom-16 left-[66%] hidden w-px bg-white/15 lg:block" />
           <div className="grid gap-4 lg:grid-cols-12">
             <article className="rounded-2xl border border-white/12 bg-[#161616] p-6 lg:col-span-4 lg:row-span-2">
-              <p className="font-mono text-[11px] tracking-[0.16em] text-[#E4F56B] uppercase">
+              <p className="font-mono text-[11px] tracking-[0.16em] text-[#D7BC8A] uppercase">
                 В какой роли я вхожу
               </p>
               <p className="mt-4 text-sm leading-[1.7] text-[#c8c8c8]">
@@ -43,7 +43,7 @@ export function ApproachSection() {
                   index === 1 ? "lg:mt-10" : ""
                 }`}
               >
-                <span className="font-mono text-[11px] text-[#E4F56B]">
+                <span className="font-mono text-[11px] text-[#D7BC8A]">
                   0{index + 2}
                 </span>
                 <p className="mt-3 text-sm leading-[1.7] text-[#d7d7d7]">{item}</p>
@@ -60,7 +60,7 @@ export function ApproachSection() {
             {ROLE_BOUNDARIES.outOfScope.map((item) => (
               <p
                 key={item}
-                className="border-l border-[#E4F56B]/70 py-1 pl-4 text-sm leading-[1.65] text-[#9b9b9b]"
+                className="border-l border-[#D7BC8A]/70 py-1 pl-4 text-sm leading-[1.65] text-[#9b9b9b]"
               >
                 {item}
               </p>
@@ -105,7 +105,7 @@ export function ApproachSection() {
                 const right = index % 2 === 1;
                 const body = (
                   <div className={right ? "md:pl-12" : "md:pr-12 md:text-right"}>
-                    <p className="font-mono text-[11px] tracking-[0.16em] text-[#E4F56B]">
+                    <p className="font-mono text-[11px] tracking-[0.16em] text-[#D7BC8A]">
                       ШАГ {step.index}
                     </p>
                     <h3 className="mt-2 font-serif text-2xl font-medium tracking-[-0.02em] text-[#f4f4f2]">
@@ -118,7 +118,7 @@ export function ApproachSection() {
                 );
                 return (
                   <li key={step.index} className="relative pl-10 md:grid md:grid-cols-2 md:pl-0">
-                    <span className="absolute top-1.5 left-0 size-3.5 rounded-full border-2 border-[#111111] bg-[#E4F56B] md:left-1/2 md:-translate-x-1/2" />
+                    <span className="absolute top-1.5 left-0 size-3.5 rounded-full border-2 border-[#111111] bg-[#D7BC8A] md:left-1/2 md:-translate-x-1/2" />
                     {right ? <div className="hidden md:block" /> : body}
                     {right ? body : <div className="hidden md:block" />}
                   </li>

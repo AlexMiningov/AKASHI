@@ -19,7 +19,7 @@ export function ConfidentialitySection() {
               key={pillar.index}
               className="rounded-2xl border border-white/12 bg-[#151515] p-6"
             >
-              <span className="font-mono text-[11px] text-[#E4F56B]">{pillar.index}</span>
+              <span className="font-mono text-[11px] text-[#D7BC8A]">{pillar.index}</span>
               <h3 className="mt-5 font-serif text-xl font-medium text-[#f4f4f2]">
                 {pillar.title}
               </h3>

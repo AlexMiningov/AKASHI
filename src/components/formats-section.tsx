@@ -32,7 +32,7 @@ export function FormatsSection({ onSelectFormatForInquiry }: FormatsSectionProps
               }}
             >
               <div className="flex items-start gap-4">
-                <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#E4F56B] font-mono text-xs font-medium text-[#141414]">
+                <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#D7BC8A] font-mono text-xs font-medium text-[#141414]">
                   {item.index}
                 </span>
                 <div className="min-w-0 flex-1">
@@ -45,7 +45,7 @@ export function FormatsSection({ onSelectFormatForInquiry }: FormatsSectionProps
                     {item.duration}
                   </p>
                   {item.recommended ? (
-                    <p className="mt-3 text-[11px] tracking-[0.14em] text-[#E4F56B] uppercase">
+                    <p className="mt-3 text-[11px] tracking-[0.14em] text-[#D7BC8A] uppercase">
                       Рекомендуемый первый шаг
                     </p>
                   ) : null}
@@ -54,7 +54,7 @@ export function FormatsSection({ onSelectFormatForInquiry }: FormatsSectionProps
                   <button
                     type="button"
                     onClick={() => onSelectFormatForInquiry(item.id)}
-                    className="mt-4 text-[12px] font-medium text-[#E4F56B] underline decoration-[#E4F56B]/40 underline-offset-4"
+                    className="mt-4 text-[12px] font-medium text-[#D7BC8A] underline decoration-[#D7BC8A]/40 underline-offset-4"
                   >
                     Выбрать
                   </button>
