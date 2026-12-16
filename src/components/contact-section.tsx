@@ -42,6 +42,7 @@ interface ContactSectionProps {
   format: InquiryFormatValue;
   onDirectionChange: (value: InquiryDirectionValue) => void;
   onFormatChange: (value: InquiryFormatValue) => void;
+  embedded?: boolean;
 }
 
 interface SubmittedState {
@@ -59,6 +60,7 @@ export function ContactSection({
   format,
   onDirectionChange,
   onFormatChange,
+  embedded = false,
 }: ContactSectionProps) {
   const [name, setName] = useState("");
   const [contact, setContact] = useState("");
@@ -161,37 +163,64 @@ export function ContactSection({
     : SITE_META.contacts.telegramUrl;
 
   return (
-    <section id="contact" className="overflow-x-clip bg-[#111111] py-20 text-[#f4f4f2] sm:py-28">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="rounded-[2rem] bg-[#E4F56B] px-6 py-12 text-[#141414] sm:px-12 sm:py-16">
-          <h2 className="max-w-xl font-serif text-4xl leading-[1.05] font-medium tracking-[-0.03em] sm:text-6xl">
-            Начнём с установочной диагностики
-          </h2>
-          <a
-            href="#inquiry-form"
-            className="mt-8 inline-flex h-11 items-center rounded-full bg-[#141414] px-6 text-[13px] font-medium text-[#E4F56B]"
-          >
-            Назначить диагностику
-          </a>
-        </div>
+    <section
+      id="contact"
+      className={
+        embedded
+          ? "overflow-x-clip text-[#f4f4f2]"
+          : "overflow-x-clip bg-[#111111] py-20 text-[#f4f4f2] sm:py-28"
+      }
+    >
+      <div className={embedded ? "flex flex-col gap-3" : "mx-auto max-w-6xl px-5 sm:px-8"}>
+        {embedded ? null : (
+          <div className="rounded-[2rem] bg-[#E4F56B] px-6 py-12 text-[#141414] sm:px-12 sm:py-16">
+            <h2 className="max-w-xl font-serif text-4xl leading-[1.05] font-medium tracking-[-0.03em] sm:text-6xl">
+              Начнём с установочной диагностики
+            </h2>
+            <a
+              href="#inquiry-form"
+              className="mt-8 inline-flex h-11 items-center rounded-full bg-[#141414] px-6 text-[13px] font-medium text-[#E4F56B]"
+            >
+              Назначить диагностику
+            </a>
+          </div>
+        )}
 
-        <div id="inquiry-form" className="mt-16 max-w-2xl scroll-mt-28">
-          <p className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.18em] text-[#E4F56B] uppercase">
-            <span className="size-1.5 rounded-full bg-[#E4F56B]" />
+        <div
+          id="inquiry-form"
+          className={
+            embedded
+              ? "rounded-[28px] border border-white/10 bg-black/45 p-5 backdrop-blur-xl"
+              : "mt-16 max-w-2xl scroll-mt-28"
+          }
+        >
+          <p className="text-[11px] tracking-[0.16em] text-white/45 uppercase">
             06 / Первый шаг
           </p>
-          <h2 className="mt-4 font-serif text-4xl font-medium leading-[1.08] tracking-[-0.03em] text-[#f4f4f2] sm:text-5xl">
+          <h2
+            className={
+              embedded
+                ? "mt-2 font-serif text-[1.7rem] leading-[1.15] font-medium tracking-[-0.03em] text-white"
+                : "mt-4 font-serif text-4xl font-medium leading-[1.08] tracking-[-0.03em] text-[#f4f4f2] sm:text-5xl"
+            }
+          >
             Установочная стратегическая диагностика
           </h2>
-          <p className="mt-4 text-sm leading-relaxed text-[#9b9b9b] sm:text-base">
+          <p className="mt-3 text-sm leading-relaxed text-white/60">
             1,5 часа, чтобы увидеть суть вашей задачи, определить «точку перекоса»
             и понять, в каком формате нам имеет смысл двигаться дальше. Оставьте
             запрос через форму ниже — я изучу вводные и отвечу лично.
           </p>
         </div>
 
-        <div className="mt-12 grid min-w-0 gap-8 lg:grid-cols-12 lg:gap-10">
-          <div className="min-w-0 rounded-2xl border border-white/12 bg-[#161616] p-6 sm:p-10 lg:col-span-7">
+        <div className={embedded ? "grid min-w-0 gap-3" : "mt-12 grid min-w-0 gap-8 lg:grid-cols-12 lg:gap-10"}>
+          <div
+            className={
+              embedded
+                ? "min-w-0 rounded-[28px] border border-white/10 bg-black/45 p-5 backdrop-blur-xl"
+                : "min-w-0 rounded-2xl border border-white/12 bg-[#161616] p-6 sm:p-10 lg:col-span-7"
+            }
+          >
             {submitted ? (
               <div className="space-y-6">
                 <div className="flex items-start gap-3.5">
@@ -540,7 +569,7 @@ export function ContactSection({
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="inline-flex h-11 items-center border border-[#c6a67b]/55 bg-transparent px-6 font-sans text-[11px] tracking-[0.18em] text-[#edeae2] uppercase transition-colors duration-700 hover:border-[#c6a67b] hover:text-[#c6a67b] disabled:opacity-60"
+                    className="inline-flex h-11 items-center rounded-full bg-[#E4F56B] px-6 font-sans text-[12px] font-medium tracking-[0.08em] text-[#141414] uppercase transition-colors duration-500 hover:bg-[#f3ff9a] disabled:opacity-60"
                   >
                     {submitting ? (
                       <>
@@ -559,7 +588,13 @@ export function ContactSection({
             )}
           </div>
 
-          <aside className="flex min-w-0 flex-col justify-between gap-6 rounded-2xl border border-white/12 bg-[#151515] p-6 text-[#f4f4f2] sm:p-10 lg:col-span-5">
+          <aside
+            className={
+              embedded
+                ? "flex min-w-0 flex-col gap-4 rounded-[28px] border border-white/10 bg-black/45 p-5 text-[#f4f4f2] backdrop-blur-xl"
+                : "flex min-w-0 flex-col justify-between gap-6 rounded-2xl border border-white/12 bg-[#151515] p-6 text-[#f4f4f2] sm:p-10 lg:col-span-5"
+            }
+          >
             <div>
               <p className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.18em] text-[#E4F56B] uppercase">
                 <span className="size-1.5 rounded-full bg-[#E4F56B]" />
