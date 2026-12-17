@@ -41,9 +41,23 @@ export function FormatsSection({ onSelectFormatForInquiry }: FormatsSectionProps
                   </h3>
                   <p className="mt-1 text-xs tracking-[0.12em] text-[#9b9b9b] uppercase">
                     {item.category}
-                    <span className="mx-2 text-white/25">/</span>
-                    {item.duration}
+                    {item.prices ? null : (
+                      <>
+                        <span className="mx-2 text-white/25">/</span>
+                        {item.duration}
+                      </>
+                    )}
                   </p>
+                  {item.prices ? (
+                    <ul className="mt-3 space-y-1">
+                      {item.prices.map((price) => (
+                        <li key={price.amount} className="text-sm text-[#d4d4d4]">
+                          <span className="font-medium text-[#D7BC8A]">{price.amount}</span>
+                          <span className="text-[#9b9b9b]"> · {price.detail}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
                   {item.recommended ? (
                     <p className="mt-3 text-[11px] tracking-[0.14em] text-[#D7BC8A] uppercase">
                       Рекомендуемый первый шаг

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { PhoneIcon, TelegramIcon } from "@/components/contact-icons";
+import { UsdtPayment } from "@/components/usdt-payment";
 import { ContactSection } from "@/components/contact-section";
 import { ProcessScene } from "@/components/process-scene";
 import { scrollToId, SmoothScroll } from "@/components/smooth-scroll";
@@ -230,8 +231,19 @@ export function ProfilePage() {
                   {item.title}
                 </span>
                 <span className="mt-1 block text-sm text-muted-foreground lg:mt-3">
-                  {item.category} · {item.duration}
+                  {item.category}
+                  {item.prices ? "" : ` · ${item.duration}`}
                 </span>
+                {item.prices ? (
+                  <span className="mt-2 block space-y-1">
+                    {item.prices.map((price) => (
+                      <span key={price.amount} className="block text-sm leading-snug">
+                        <span className="font-medium text-[#D7BC8A]">{price.amount}</span>
+                        <span className="text-muted-foreground"> · {price.detail}</span>
+                      </span>
+                    ))}
+                  </span>
+                ) : null}
                 <span className="mt-3 hidden text-base leading-relaxed text-foreground/90 lg:block">
                   {item.essence}
                 </span>
@@ -323,6 +335,8 @@ export function ProfilePage() {
           onFormatChange={setFormat}
         />
         </div>
+
+        <UsdtPayment />
 
         <section data-settle className={`${card} text-center md:hidden`}>
           <p className="font-serif text-3xl font-medium tracking-[-0.03em]">Связаться</p>

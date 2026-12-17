@@ -23,6 +23,11 @@ export interface DirectionItem {
   ctaLabel: string;
 }
 
+export interface FormatPrice {
+  amount: string;
+  detail: string;
+}
+
 export interface FormatItem {
   id: FormatId;
   index: string;
@@ -30,6 +35,7 @@ export interface FormatItem {
   category: string;
   duration: string;
   recommended?: boolean;
+  prices?: FormatPrice[];
   essence: string;
   audience: string;
 }
@@ -74,6 +80,13 @@ export const SITE_META = {
     phoneRuDisplay: "+7 991 121-14-44",
     phoneRuHref: "tel:+79911211444",
   },
+} as const;
+
+export const USDT_TRC20 = {
+  network: "Tron",
+  token: "USDT",
+  standard: "TRC-20",
+  address: "TX92PCazVDun2zQehvbhJsHUeTWRAnBXUF",
 } as const;
 
 export const NAV_LINKS = [
@@ -220,6 +233,10 @@ export const FORMATS: FormatItem[] = [
     category: "Разовая сессия",
     duration: "1,5–2 часа",
     recommended: true,
+    prices: [
+      { amount: "150 USDT", detail: "«Зеркало», 1,5 часа" },
+      { amount: "250 USDT", detail: "бизнес или пространство, 2 часа" },
+    ],
     essence:
       "Глубокий разбор конкретной задачи, проекта или тупиковой ситуации.",
     audience:
