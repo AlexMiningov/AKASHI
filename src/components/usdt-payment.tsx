@@ -23,8 +23,8 @@ export function UsdtPayment() {
         Оплата сессии в USDT
       </h2>
       <p className="mt-3 max-w-2xl text-base leading-relaxed text-white/75">
-        Переводите после короткого согласования задачи в Telegram. Сеть — Tron,
-        токен USDT (TRC-20). Перевод в другой сети не зачисляется.
+        Переводите после короткого согласования задачи в Telegram. Токен USDT
+        (TRC-20). Перевод в другой сети не зачисляется.
       </p>
 
       <div className="mt-6 flex flex-col gap-5 rounded-2xl bg-[#f4f1ea] p-4 text-[#141414] sm:flex-row sm:items-center sm:p-5">
