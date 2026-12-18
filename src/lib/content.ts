@@ -262,8 +262,8 @@ export const FORMATS: FormatItem[] = [
     index: "03",
     title: "Стратегическое менторство",
     category: "Сопровождение",
-    duration: "2–4 раза в месяц",
-    prices: [{ amount: "от 1000 USDT", detail: "2–4 раза в месяц" }],
+    duration: "4 и более раз в месяц",
+    prices: [{ amount: "от 1000 USDT", detail: "4 и более раз в месяц" }],
     essence:
       "Регулярная калибровка в роли внешнего советника, стратега и «зеркала».",
     audience:

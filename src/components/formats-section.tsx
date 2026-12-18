@@ -44,7 +44,7 @@ export function FormatsSection({ onSelectFormatForInquiry }: FormatsSectionProps
                     {item.prices ? null : (
                       <>
                         <span className="mx-2 text-white/25">/</span>
-                        {item.duration}
+                        <span className="text-[#D7BC8A]">{item.duration}</span>
                       </>
                     )}
                   </p>

@@ -232,7 +232,12 @@ export function ProfilePage() {
                 </span>
                 <span className="mt-1 block text-sm text-muted-foreground lg:mt-3">
                   {item.category}
-                  {item.prices ? "" : ` · ${item.duration}`}
+                  {item.prices ? "" : (
+                    <>
+                      {" · "}
+                      <span className="font-medium text-[#D7BC8A]">{item.duration}</span>
+                    </>
+                  )}
                 </span>
                 {item.prices ? (
                   <span className="mt-2 block space-y-1">
