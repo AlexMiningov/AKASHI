@@ -159,7 +159,7 @@ export function ProfilePage() {
           </p>
           <a
             href="#contact"
-            className="mt-8 hidden h-11 cursor-pointer items-center rounded-full bg-[#D7BC8A] px-5 text-sm font-medium text-[#141414] transition-colors duration-200 hover:bg-[#E6D0A4] md:inline-flex"
+            className="mt-8 inline-flex h-11 cursor-pointer items-center rounded-full bg-[#D7BC8A] px-5 text-sm font-medium text-[#141414] transition-colors duration-200 hover:bg-[#E6D0A4]"
           >
             Напишите лично
           </a>
@@ -273,10 +273,10 @@ export function ProfilePage() {
                     ))}
                   </span>
                 ) : null}
-                <span className="mt-3 hidden text-base leading-relaxed text-foreground/90 lg:block">
+                <span className="mt-3 block text-base leading-relaxed text-foreground/90">
                   {item.essence}
                 </span>
-                <span className="mt-2 hidden text-sm leading-relaxed text-muted-foreground lg:block">
+                <span className="mt-2 block text-sm leading-relaxed text-muted-foreground">
                   {item.audience}
                 </span>
               </button>
@@ -287,10 +287,10 @@ export function ProfilePage() {
         <section
           id="results"
           data-settle
-          className="hidden lg:block"
+          className={`${card} lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none lg:backdrop-blur-none`}
         >
           <p className="text-sm text-muted-foreground">04 / Результаты работы</p>
-          <h2 className="mt-4 max-w-3xl font-serif text-5xl leading-[1.05] font-medium tracking-[-0.03em]">
+          <h2 className="mt-4 max-w-3xl font-serif text-3xl leading-[1.08] font-medium tracking-[-0.03em] lg:text-5xl lg:leading-[1.05]">
             Что меняется после калибровки
           </h2>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
@@ -298,14 +298,14 @@ export function ProfilePage() {
             два дня, а устойчивая архитектура решений, экономящая месяцы сил, времени
             и ресурсов.
           </p>
-          <div className="mt-8 grid grid-cols-2 gap-4">
+          <div className="mt-6 grid grid-cols-1 gap-3 lg:mt-8 lg:grid-cols-2 lg:gap-4">
             {RESULTS.map((item) => (
               <article
                 key={item.index}
-                className="rounded-[28px] border border-white/12 bg-black/75 p-6 backdrop-blur-md"
+                className="rounded-[28px] border border-white/12 bg-black/75 p-5 backdrop-blur-md lg:p-6"
               >
                 <span className="text-sm text-[#D7BC8A]">{item.index}</span>
-                <h3 className="mt-6 font-serif text-2xl font-medium tracking-[-0.02em]">{item.title}</h3>
+                <h3 className="mt-4 font-serif text-xl font-medium tracking-[-0.02em] lg:mt-6 lg:text-2xl">{item.title}</h3>
                 <p className="mt-3 text-base leading-relaxed text-muted-foreground">{item.description}</p>
               </article>
             ))}
