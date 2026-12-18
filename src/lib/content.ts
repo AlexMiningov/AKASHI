@@ -89,6 +89,13 @@ export const USDT_TRC20 = {
   address: "TDsz2iomzwyrGZWXHfZDY89vosmkkYTdRj",
 } as const;
 
+export const SHAKE = {
+  kicker: "Сейчас это актуально",
+  title: "Встряска и возврат в правду настоящего без иллюзий и этики",
+  body: "Всю жизнь вы знали, что делать. Потом закисли: потерялись, застряли и сидите в ожидании. Я возвращаю в колею — в движение и в свой вектор.",
+  cta: "Напишите лично",
+} as const;
+
 export const NAV_LINKS = [
   { label: "Подход", href: "#approach" },
   { label: "Направления", href: "#directions" },

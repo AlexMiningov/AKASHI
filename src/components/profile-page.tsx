@@ -12,6 +12,7 @@ import {
   DIRECTIONS,
   FORMATS,
   RESULTS,
+  SHAKE,
   SITE_META,
   type FormatId,
 } from "@/lib/content";
@@ -164,6 +165,26 @@ export function ProfilePage() {
           </a>
         </section>
         </div>
+
+        <section
+          id="shake"
+          data-settle
+          className="rounded-[28px] border border-[#D7BC8A]/45 bg-black/80 p-5 shadow-[0_16px_50px_rgba(0,0,0,0.28)] md:p-10"
+        >
+          <p className="text-sm text-[#D7BC8A]">{SHAKE.kicker}</p>
+          <h2 className="mt-3 max-w-4xl font-serif text-[1.7rem] leading-[1.12] font-medium tracking-[-0.03em] md:text-5xl md:leading-[1.05]">
+            {SHAKE.title}
+          </h2>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-foreground/90 md:text-lg">
+            {SHAKE.body}
+          </p>
+          <a
+            href="#contact"
+            className="mt-6 inline-flex h-11 cursor-pointer items-center rounded-full bg-[#D7BC8A] px-5 text-sm font-medium text-[#141414] transition-colors duration-200 hover:bg-[#E6D0A4]"
+          >
+            {SHAKE.cta}
+          </a>
+        </section>
 
         <section
           id="directions"
