@@ -2,6 +2,7 @@ export type DirectionId = "business" | "space" | "personal" | "partnership";
 
 export type FormatId =
   | "shake"
+  | "energy-checkup"
   | "diagnostic"
   | "architecture"
   | "mentorship"
@@ -252,6 +253,17 @@ export const FORMATS: FormatItem[] = [
     duration: SHAKE.priceDetail,
     prices: [{ amount: SHAKE.price, detail: SHAKE.priceDetail }],
     essence: SHAKE.body,
+    audience: "",
+  },
+  {
+    id: "energy-checkup",
+    index: "",
+    title: "Энерго check-up",
+    category: "по фото в полный рост",
+    duration: "по фото в полный рост",
+    prices: [{ amount: "50 USDT", detail: "по фото в полный рост" }],
+    essence:
+      "Сканирование всего тела по фото в полный рост. Вы получаете состояние чакр и энергополя, энергосостояние внутренних органов.",
     audience: "",
   },
   {
