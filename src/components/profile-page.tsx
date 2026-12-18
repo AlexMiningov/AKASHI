@@ -178,6 +178,10 @@ export function ProfilePage() {
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-foreground/90 md:text-lg">
             {SHAKE.body}
           </p>
+          <p className="mt-4 text-sm leading-snug">
+            <span className="font-medium text-[#D7BC8A]">{SHAKE.price}</span>
+            <span className="text-muted-foreground"> · {SHAKE.priceDetail}</span>
+          </p>
           <a
             href="#contact"
             className="mt-6 inline-flex h-11 cursor-pointer items-center rounded-full bg-[#D7BC8A] px-5 text-sm font-medium text-[#141414] transition-colors duration-200 hover:bg-[#E6D0A4]"
