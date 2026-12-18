@@ -248,6 +248,10 @@ export const FORMATS: FormatItem[] = [
     title: "Архитектурная сессия",
     category: "Проектирование",
     duration: "2–4 встречи",
+    prices: [
+      { amount: "500 USDT", detail: "консультация" },
+      { amount: "от 2000 USDT", detail: "сопровождение" },
+    ],
     essence:
       "Серия встреч с последовательной проработкой концепции, структуры проекта или пространства.",
     audience:
@@ -259,6 +263,7 @@ export const FORMATS: FormatItem[] = [
     title: "Стратегическое менторство",
     category: "Сопровождение",
     duration: "2–4 раза в месяц",
+    prices: [{ amount: "от 1000 USDT", detail: "2–4 раза в месяц" }],
     essence:
       "Регулярная калибровка в роли внешнего советника, стратега и «зеркала».",
     audience:
