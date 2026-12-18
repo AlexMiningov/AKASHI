@@ -70,7 +70,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="ru"
       className={`dark ${display.variable} ${manrope.variable} h-full`}
     >
-      <body className="min-h-full flex flex-col bg-background text-foreground selection:bg-brass/30">
+      <body className="min-h-full flex flex-col overflow-x-clip bg-background text-foreground selection:bg-brass/30">
+        <div className="film-grain" aria-hidden="true" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}

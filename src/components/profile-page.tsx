@@ -26,51 +26,90 @@ import type {
 const card =
   "rounded-[28px] border border-white/12 bg-black/75 p-5 text-white shadow-[0_16px_50px_rgba(0,0,0,0.28)] backdrop-blur-md md:p-6";
 
+function SectionBreak() {
+  return (
+    <div className="section-break" data-rise aria-hidden="true">
+      <span className="brass-rule" />
+      <span className="mark-dot" />
+    </div>
+  );
+}
+
 export function ProfilePage() {
   const [direction, setDirection] = useState<InquiryDirectionValue>("business");
   const [format, setFormat] = useState<InquiryFormatValue>("diagnostic");
   const [openDirection, setOpenDirection] = useState(DIRECTIONS[0].id);
 
-  const portraitRef = useRef<HTMLDivElement>(null);
   const stackRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    const root = stackRef.current;
+    if (!root) return;
+
+    const pending = Array.from(root.querySelectorAll<HTMLElement>("[data-rise]"));
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return;
-
-    const settle = () => {
-      const portrait = portraitRef.current;
-      if (portrait) {
-        const shift = Math.min(window.scrollY * 0.12, 140);
-        portrait.style.transform = `translate3d(0, ${shift}px, 0) scale(1.08)`;
-      }
-
-      const cards = stackRef.current?.querySelectorAll<HTMLElement>("[data-settle]") ?? [];
-      const view = window.innerHeight;
-      cards.forEach((card) => {
-        const rect = card.getBoundingClientRect();
-        const enter = Math.min(1, Math.max(0, (view - rect.top) / 220));
-        const leave =
-          card.dataset.settle === "soft"
-            ? Math.min(1, Math.max(0, (140 - rect.bottom) / 240))
-            : Math.min(1, Math.max(0, -rect.top / 180));
-        const opacity = enter * (1 - leave * 0.42);
-        const scale = 1 - leave * 0.05;
-        const rise = (1 - enter) * 32;
-        card.style.opacity = opacity.toFixed(3);
-        card.style.transform = `translate3d(0, ${rise.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
-      });
-    };
-
-    settle();
-    const lenis = window.__akashiLenis;
-    if (lenis) {
-      lenis.on("scroll", settle);
-      return () => lenis.off("scroll", settle);
+    let frame = 0;
+    let stopReveal = () => {};
+    if (reduce) {
+      pending.forEach((node) => node.classList.add("is-in"));
+    } else {
+      const scan = () => {
+        frame = 0;
+        const limit = window.innerHeight * 0.9;
+        for (let index = pending.length - 1; index >= 0; index -= 1) {
+          const node = pending[index];
+          if (node.getBoundingClientRect().top < limit) {
+            node.classList.add("is-in");
+            pending.splice(index, 1);
+          }
+        }
+        if (pending.length === 0) stopReveal();
+      };
+      const schedule = () => {
+        if (frame) return;
+        frame = window.requestAnimationFrame(scan);
+      };
+      const seen = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("is-in");
+            const index = pending.indexOf(entry.target as HTMLElement);
+            if (index >= 0) pending.splice(index, 1);
+            seen.unobserve(entry.target);
+            if (pending.length === 0) stopReveal();
+          });
+        },
+        { threshold: 0.01 },
+      );
+      pending.forEach((node) => seen.observe(node));
+      stopReveal = () => {
+        seen.disconnect();
+        window.removeEventListener("scroll", schedule);
+        window.removeEventListener("resize", schedule);
+        window.__akashiLenis?.off("scroll", schedule);
+        if (frame) window.cancelAnimationFrame(frame);
+      };
+      scan();
+      window.addEventListener("scroll", schedule, { passive: true });
+      window.addEventListener("resize", schedule);
+      window.__akashiLenis?.on("scroll", schedule);
     }
 
-    window.addEventListener("scroll", settle, { passive: true });
-    return () => window.removeEventListener("scroll", settle);
+    const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const onMove = (event: PointerEvent) => {
+      const card = (event.target as HTMLElement | null)?.closest<HTMLElement>(".cursor-brass");
+      if (!card || !root.contains(card)) return;
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+      card.style.setProperty("--my", `${event.clientY - rect.top}px`);
+    };
+    if (fine) root.addEventListener("pointermove", onMove, { passive: true });
+
+    return () => {
+      stopReveal();
+      if (fine) root.removeEventListener("pointermove", onMove);
+    };
   }, []);
 
   const chooseFormat = (id: FormatId) => {
@@ -82,8 +121,8 @@ export function ProfilePage() {
   return (
     <div className="relative min-h-screen bg-[#070707] text-white">
       <SmoothScroll />
-      <div className="pointer-events-none fixed inset-0">
-        <div ref={portraitRef} className="absolute inset-0 origin-center">
+        <div className="pointer-events-none fixed inset-0">
+        <div className="absolute inset-0 origin-center">
           <Image
             src="/images/portrait.webp"
             alt=""
@@ -103,7 +142,6 @@ export function ProfilePage() {
       >
         <div className="flex flex-col gap-4 md:grid md:min-h-[calc(100svh-4rem)] md:grid-cols-2 md:items-stretch md:gap-8 lg:gap-12">
         <section
-          data-settle
           className={`${card} flex items-center gap-4 md:col-start-2 md:row-start-1 md:flex-col md:items-start md:justify-end md:gap-6 md:border-0 md:bg-transparent md:p-0 md:shadow-none md:backdrop-blur-none`}
         >
           <Image
@@ -127,7 +165,6 @@ export function ProfilePage() {
         </section>
 
         <section
-          data-settle="soft"
           className="relative overflow-hidden rounded-[28px] border border-white/10 bg-black/30 shadow-[0_16px_50px_rgba(0,0,0,0.28)] md:col-start-1 md:row-start-1 md:row-span-2 md:h-full md:min-h-[520px] lg:min-h-[640px]"
         >
           <div className="relative h-[58svh] min-h-[280px] md:absolute md:inset-0 md:h-full md:min-h-0">
@@ -157,7 +194,6 @@ export function ProfilePage() {
 
         <section
           id="approach"
-          data-settle
           className={`${card} md:col-start-2 md:row-start-2 md:self-start md:border-0 md:bg-transparent md:p-0 md:shadow-none md:backdrop-blur-none`}
         >
           <p className="text-sm text-muted-foreground">Деятельность</p>
@@ -178,7 +214,9 @@ export function ProfilePage() {
         </section>
         </div>
 
-        <section data-settle className={card}>
+        <SectionBreak />
+
+        <section data-rise className={card}>
           <p className="text-sm text-[#D7BC8A]">В какой роли я вхожу</p>
           <ul className="mt-4 space-y-3">
             {ROLE_BOUNDARIES.inScope.map((item) => (
@@ -197,10 +235,12 @@ export function ProfilePage() {
           </ul>
         </section>
 
+        <SectionBreak />
+
         <section
           id="shake"
-          data-settle
-          className="rounded-[28px] border border-[#D7BC8A]/45 bg-black/80 p-5 shadow-[0_16px_50px_rgba(0,0,0,0.28)] md:p-10"
+          data-rise
+          className="cursor-brass rounded-[28px] border border-[#D7BC8A]/45 bg-black/80 p-5 shadow-[0_16px_50px_rgba(0,0,0,0.28)] md:p-10"
         >
           <p className="text-sm text-[#D7BC8A]">{SHAKE.kicker}</p>
           <h2 className="mt-3 max-w-4xl font-serif text-[1.7rem] leading-[1.12] font-medium tracking-[-0.03em] md:text-5xl md:leading-[1.05]">
@@ -222,9 +262,11 @@ export function ProfilePage() {
           </button>
         </section>
 
+        <SectionBreak />
+
         <section
           id="directions"
-          data-settle
+          data-rise
           className={`${card} lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none lg:backdrop-blur-none`}
         >
           <p className="text-sm text-muted-foreground">
@@ -267,11 +309,15 @@ export function ProfilePage() {
           </div>
         </section>
 
+        <SectionBreak />
+
         <ProcessScene />
+
+        <SectionBreak />
 
         <section
           id="formats"
-          data-settle
+          data-rise
           className={`${card} lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none lg:backdrop-blur-none`}
         >
           <p className="text-sm text-muted-foreground">Форматы</p>
@@ -281,7 +327,7 @@ export function ProfilePage() {
                 key={item.id}
                 type="button"
                 onClick={() => chooseFormat(item.id)}
-                className="cursor-pointer rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-left transition-colors duration-200 hover:border-[#D7BC8A]/70 lg:rounded-[28px] lg:bg-black/75 lg:p-6 lg:backdrop-blur-md"
+                className="cursor-brass cursor-pointer rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-left lg:rounded-[28px] lg:bg-black/75 lg:p-6 lg:backdrop-blur-md"
               >
                 <span className="block text-sm font-medium lg:font-serif lg:text-2xl lg:tracking-[-0.03em]">
                   {item.index ? (
@@ -321,9 +367,11 @@ export function ProfilePage() {
           </div>
         </section>
 
+        <SectionBreak />
+
         <section
           id="results"
-          data-settle
+          data-rise
           className={`${card} lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none lg:backdrop-blur-none`}
         >
           <p className="text-sm text-muted-foreground">04 / Результаты работы</p>
@@ -349,9 +397,11 @@ export function ProfilePage() {
           </div>
         </section>
 
+        <SectionBreak />
+
         <section
           id="confidentiality"
-          data-settle
+          data-rise
           className={`${card} lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none lg:backdrop-blur-none`}
         >
           <p className="text-sm text-muted-foreground">Закрытый контур</p>
@@ -383,7 +433,7 @@ export function ProfilePage() {
           </a>
         </section>
 
-        <section data-settle className={`${card} flex items-center justify-between gap-3 md:hidden`}>
+        <section data-rise className={`${card} flex items-center justify-between gap-3 md:hidden`}>
           <div>
             <p className="font-serif text-2xl leading-tight font-medium tracking-[-0.03em]">
               Напишите лично
@@ -400,7 +450,7 @@ export function ProfilePage() {
           </a>
         </section>
 
-        <div data-settle>
+        <div data-rise>
         <ContactSection
           embedded
           direction={direction}
@@ -410,7 +460,7 @@ export function ProfilePage() {
         />
         </div>
 
-        <section data-settle className={`${card} text-center md:hidden`}>
+        <section data-rise className={`${card} text-center md:hidden`}>
           <p className="font-serif text-3xl font-medium tracking-[-0.03em]">Связаться</p>
           <div className="mt-4 flex items-center justify-center gap-3">
             <a
