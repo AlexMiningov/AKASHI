@@ -1,12 +1,12 @@
 import { SectionMark } from "@/components/section-mark";
 import { Starfield } from "@/components/starfield";
-import { NAV_LINKS, SITE_META } from "@/lib/content";
+import { NAV_LINKS, SITE_META, telegramWithText } from "@/lib/content";
 
 const CONTACT_LINES = [
   {
     label: "Telegram",
     value: SITE_META.contacts.telegramHandle,
-    href: SITE_META.contacts.telegramUrl,
+    href: telegramWithText(),
     external: true,
   },
   {
@@ -35,10 +35,18 @@ export function SiteFooter() {
               Запрос читается лично и остаётся в закрытом контуре.
             </p>
             <a
-              href="#contact"
+              href={telegramWithText()}
+              target="_blank"
+              rel="noreferrer"
               className="mt-5 inline-flex text-[13px] font-medium text-[#D7BC8A] underline decoration-[#D7BC8A]/40 underline-offset-4"
             >
               Написать лично
+            </a>
+            <a
+              href="/privacy"
+              className="mt-3 block text-[13px] text-[#9b9b9b] underline decoration-white/20 underline-offset-4 hover:text-[#D7BC8A]"
+            >
+              Политика конфиденциальности
             </a>
           </div>
           <nav aria-label="Разделы">

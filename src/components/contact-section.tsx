@@ -16,7 +16,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { SITE_META } from "@/lib/content";
+import { SITE_META, telegramWithText } from "@/lib/content";
 import {
   DIRECTION_OPTIONS,
   FORMAT_OPTIONS,
@@ -550,7 +550,13 @@ export function ContactSection({
                     />
                     <span className="min-w-0 flex-1 break-words">
                       Подтверждаю отправку запроса лично Андрею Акаши для
-                      первичной связи в закрытом, конфиденциальном контуре.
+                      первичной связи в закрытом, конфиденциальном контуре.{" "}
+                      <a
+                        href="/privacy"
+                        className="text-[#D7BC8A] underline decoration-[#D7BC8A]/40 underline-offset-4"
+                      >
+                        Политика конфиденциальности
+                      </a>
                     </span>
                   </label>
                   {fieldErrors.consent && (
@@ -618,7 +624,7 @@ export function ContactSection({
 
               <div className="mt-8 divide-y divide-white/10 border-y border-white/10">
                 <a
-                  href={SITE_META.contacts.telegramUrl}
+                  href={telegramWithText()}
                   target="_blank"
                   rel="noreferrer"
                   className="group flex items-center justify-between py-4 transition-colors"

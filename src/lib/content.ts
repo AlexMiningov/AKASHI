@@ -1,6 +1,7 @@
 export type DirectionId = "business" | "space" | "personal" | "partnership";
 
 export type FormatId =
+  | "shake"
   | "diagnostic"
   | "architecture"
   | "mentorship"
@@ -81,6 +82,14 @@ export const SITE_META = {
     phoneRuHref: "tel:+79911211444",
   },
 } as const;
+
+export const SITE_URL = "https://systems-navigator.apps.grok.bot";
+
+export const FIRST_CONTACT_TEXT = "Здравствуйте. Хочу написать лично.";
+
+export function telegramWithText(text: string = FIRST_CONTACT_TEXT) {
+  return `${SITE_META.contacts.telegramUrl}?text=${encodeURIComponent(text)}`;
+}
 
 export const USDT_TRC20 = {
   network: "Tron",
@@ -235,6 +244,16 @@ export const DIRECTIONS: DirectionItem[] = [
 ];
 
 export const FORMATS: FormatItem[] = [
+  {
+    id: "shake",
+    index: "",
+    title: SHAKE.title,
+    category: SHAKE.priceDetail,
+    duration: SHAKE.priceDetail,
+    prices: [{ amount: SHAKE.price, detail: SHAKE.priceDetail }],
+    essence: SHAKE.body,
+    audience: "",
+  },
   {
     id: "diagnostic",
     index: "01",

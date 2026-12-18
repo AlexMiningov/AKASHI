@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { Manrope, Onest } from "next/font/google";
+import { SITE_META, SITE_URL } from "@/lib/content";
 import "./globals.css";
-
-const SITE_URL = "https://systems-navigator.apps.grok.bot";
 
 const display = Onest({
   variable: "--font-display",
@@ -37,10 +36,10 @@ export const metadata: Metadata = {
     siteName: "Андрей Акаши",
     images: [
       {
-        url: "/images/portrait.webp",
-        width: 1280,
-        height: 1280,
-        alt: "Портрет Андрея Акаши",
+        url: "/og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Андрей Акаши",
       },
     ],
   },
@@ -49,8 +48,20 @@ export const metadata: Metadata = {
     title: "Андрей Акаши — Архитектор систем и пространств",
     description:
       "Внешний навигатор для собственников бизнеса, создателей пространств на земле и лидеров в периоде перемен.",
-    images: ["/images/portrait.webp"],
+    images: ["/og.jpg"],
   },
+};
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: SITE_META.brandName,
+  jobTitle: SITE_META.roles.join(" · "),
+  description: SITE_META.tagline,
+  url: SITE_URL,
+  image: `${SITE_URL}/og.jpg`,
+  sameAs: [SITE_META.contacts.telegramUrl],
+  telephone: [SITE_META.contacts.phoneByDisplay, SITE_META.contacts.phoneRuDisplay],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -60,6 +71,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`dark ${display.variable} ${manrope.variable} h-full`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground selection:bg-brass/30">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         {children}
       </body>
     </html>

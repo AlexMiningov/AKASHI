@@ -12,8 +12,10 @@ import {
   DIRECTIONS,
   FORMATS,
   RESULTS,
+  ROLE_BOUNDARIES,
   SHAKE,
   SITE_META,
+  telegramWithText,
   type FormatId,
 } from "@/lib/content";
 import type {
@@ -128,7 +130,7 @@ export function ProfilePage() {
           data-settle="soft"
           className="relative overflow-hidden rounded-[28px] border border-white/10 bg-black/30 shadow-[0_16px_50px_rgba(0,0,0,0.28)] md:col-start-1 md:row-start-1 md:row-span-2 md:h-full md:min-h-[520px] lg:min-h-[640px]"
         >
-          <div className="relative aspect-[4/5] md:absolute md:inset-0 md:aspect-auto">
+          <div className="relative h-[58svh] min-h-[280px] md:absolute md:inset-0 md:h-full md:min-h-0">
             <Image
               src="/images/portrait.webp"
               alt="Портрет Андрея Акаши"
@@ -141,6 +143,14 @@ export function ProfilePage() {
               <p className="font-serif text-[1.35rem] leading-snug font-medium tracking-[-0.03em]">
                 {SITE_META.tagline}
               </p>
+              <a
+                href={telegramWithText()}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-4 inline-flex h-11 cursor-pointer items-center rounded-full bg-[#D7BC8A] px-5 text-sm font-medium text-[#141414] transition-colors duration-200 hover:bg-[#E6D0A4]"
+              >
+                Напишите лично
+              </a>
             </div>
           </div>
         </section>
@@ -158,13 +168,34 @@ export function ProfilePage() {
             {SITE_META.keyPrinciple}
           </p>
           <a
-            href="#contact"
+            href={telegramWithText()}
+            target="_blank"
+            rel="noreferrer"
             className="mt-8 inline-flex h-11 cursor-pointer items-center rounded-full bg-[#D7BC8A] px-5 text-sm font-medium text-[#141414] transition-colors duration-200 hover:bg-[#E6D0A4]"
           >
             Напишите лично
           </a>
         </section>
         </div>
+
+        <section data-settle className={card}>
+          <p className="text-sm text-[#D7BC8A]">В какой роли я вхожу</p>
+          <ul className="mt-4 space-y-3">
+            {ROLE_BOUNDARIES.inScope.map((item) => (
+              <li key={item} className="text-sm leading-relaxed text-foreground/90">
+                {item}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-sm text-muted-foreground">Чем я не занимаюсь</p>
+          <ul className="mt-3 space-y-3">
+            {ROLE_BOUNDARIES.outOfScope.map((item) => (
+              <li key={item} className="text-sm leading-relaxed text-muted-foreground">
+                {item}
+              </li>
+            ))}
+          </ul>
+        </section>
 
         <section
           id="shake"
@@ -182,12 +213,13 @@ export function ProfilePage() {
             <span className="font-medium text-[#D7BC8A]">{SHAKE.price}</span>
             <span className="text-muted-foreground"> · {SHAKE.priceDetail}</span>
           </p>
-          <a
-            href="#contact"
+          <button
+            type="button"
+            onClick={() => chooseFormat("shake")}
             className="mt-6 inline-flex h-11 cursor-pointer items-center rounded-full bg-[#D7BC8A] px-5 text-sm font-medium text-[#141414] transition-colors duration-200 hover:bg-[#E6D0A4]"
           >
             {SHAKE.cta}
-          </a>
+          </button>
         </section>
 
         <section
@@ -219,6 +251,7 @@ export function ProfilePage() {
                   </button>
                   <div className={`px-4 pb-4 lg:mt-4 lg:px-0 lg:pb-0 ${open ? "block" : "hidden"} lg:block`}>
                     <p className="text-base leading-relaxed text-foreground/90">{dir.subtitle}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{dir.audience}</p>
                     <p className="mt-2 text-base leading-relaxed text-muted-foreground">{dir.lead}</p>
                     <ul className="mt-3 space-y-2">
                       {dir.services.map((service) => (
@@ -251,7 +284,9 @@ export function ProfilePage() {
                 className="cursor-pointer rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-left transition-colors duration-200 hover:border-[#D7BC8A]/70 lg:rounded-[28px] lg:bg-black/75 lg:p-6 lg:backdrop-blur-md"
               >
                 <span className="block text-sm font-medium lg:font-serif lg:text-2xl lg:tracking-[-0.03em]">
-                  <span className="mr-2 hidden text-sm text-[#D7BC8A] lg:inline">{item.index}</span>
+                  {item.index ? (
+                    <span className="mr-2 hidden text-sm text-[#D7BC8A] lg:inline">{item.index}</span>
+                  ) : null}
                   {item.title}
                 </span>
                 <span className="mt-1 block text-sm text-muted-foreground lg:mt-3">
@@ -276,9 +311,11 @@ export function ProfilePage() {
                 <span className="mt-3 block text-base leading-relaxed text-foreground/90">
                   {item.essence}
                 </span>
-                <span className="mt-2 block text-sm leading-relaxed text-muted-foreground">
-                  {item.audience}
-                </span>
+                {item.audience ? (
+                  <span className="mt-2 block text-sm leading-relaxed text-muted-foreground">
+                    {item.audience}
+                  </span>
+                ) : null}
               </button>
             ))}
           </div>
@@ -338,6 +375,12 @@ export function ProfilePage() {
               </li>
             ))}
           </ul>
+          <a
+            href="/privacy"
+            className="mt-6 inline-flex text-sm text-[#D7BC8A] underline decoration-[#D7BC8A]/40 underline-offset-4"
+          >
+            Политика конфиденциальности
+          </a>
         </section>
 
         <section data-settle className={`${card} flex items-center justify-between gap-3 md:hidden`}>
@@ -348,7 +391,9 @@ export function ProfilePage() {
             <p className="mt-1 text-sm text-muted-foreground">Telegram и два телефона</p>
           </div>
           <a
-            href="#contact"
+            href={telegramWithText()}
+            target="_blank"
+            rel="noreferrer"
             className="inline-flex h-11 cursor-pointer items-center rounded-full bg-[#D7BC8A] px-4 text-sm font-medium text-[#141414] transition-colors duration-200 hover:bg-[#E6D0A4]"
           >
             Открыть
@@ -369,7 +414,7 @@ export function ProfilePage() {
           <p className="font-serif text-3xl font-medium tracking-[-0.03em]">Связаться</p>
           <div className="mt-4 flex items-center justify-center gap-3">
             <a
-              href={SITE_META.contacts.telegramUrl}
+              href={telegramWithText()}
               target="_blank"
               rel="noreferrer"
               aria-label="Telegram"

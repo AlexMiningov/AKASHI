@@ -12,7 +12,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { NAV_LINKS, SITE_META } from "@/lib/content";
+import { NAV_LINKS, SITE_META, telegramWithText } from "@/lib/content";
 
 interface SiteHeaderProps {
   onBookDiagnostic: () => void;
@@ -129,7 +129,7 @@ export function SiteHeader({ onBookDiagnostic }: SiteHeaderProps) {
 
                 <div className="mt-3 space-y-2.5 border-t border-border/70 pt-4 text-xs text-muted-foreground">
                   <a
-                    href={SITE_META.contacts.telegramUrl}
+                    href={telegramWithText()}
                     target="_blank"
                     rel="noreferrer"
                     className="flex items-center gap-2.5 text-foreground/90 hover:text-[#D7BC8A]"
