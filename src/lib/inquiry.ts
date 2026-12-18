@@ -9,7 +9,7 @@ export const DIRECTION_OPTIONS = [
 export const FORMAT_OPTIONS = [
   { value: "diagnostic", label: "Точечная диагностика (1,5–2 часа)" },
   { value: "architecture", label: "Архитектурная сессия (2–4 встречи)" },
-  { value: "mentorship", label: "Стратегическое менторство (2–4 раза в месяц)" },
+  { value: "mentorship", label: "Стратегическое менторство (4 и более раз в месяц)" },
   { value: "partnership", label: "Партнёрство и со-творчество" },
 ] as const;
 

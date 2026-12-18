@@ -11,6 +11,7 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { PhoneIcon, TelegramIcon } from "@/components/contact-icons";
+import { UsdtPayment } from "@/components/usdt-payment";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -591,11 +592,18 @@ export function ContactSection({
             )}
           </div>
 
+          <div
+            className={
+              embedded
+                ? "flex min-w-0 flex-col gap-3 lg:col-span-2"
+                : "flex min-w-0 flex-col gap-6 lg:col-span-5"
+            }
+          >
           <aside
             className={
               embedded
-                ? "flex min-w-0 flex-col gap-4 rounded-[28px] border border-white/12 bg-black/75 p-5 text-[#f4f4f2] backdrop-blur-md lg:col-span-2 lg:p-8"
-                : "flex min-w-0 flex-col justify-between gap-6 rounded-2xl border border-white/12 bg-[#151515] p-6 text-[#f4f4f2] sm:p-10 lg:col-span-5"
+                ? "flex min-w-0 flex-col gap-4 rounded-[28px] border border-white/12 bg-black/75 p-5 text-[#f4f4f2] backdrop-blur-md lg:p-8"
+                : "flex min-w-0 flex-col justify-between gap-6 rounded-2xl border border-white/12 bg-[#151515] p-6 text-[#f4f4f2] sm:p-10"
             }
           >
             <div>
@@ -684,6 +692,8 @@ export function ContactSection({
               </p>
             </div>
           </aside>
+          <UsdtPayment column />
+          </div>
         </div>
       </div>
     </section>

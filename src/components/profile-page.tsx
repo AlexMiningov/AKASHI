@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { PhoneIcon, TelegramIcon } from "@/components/contact-icons";
-import { UsdtPayment } from "@/components/usdt-payment";
 import { ContactSection } from "@/components/contact-section";
 import { ProcessScene } from "@/components/process-scene";
 import { scrollToId, SmoothScroll } from "@/components/smooth-scroll";
@@ -340,8 +339,6 @@ export function ProfilePage() {
           onFormatChange={setFormat}
         />
         </div>
-
-        <UsdtPayment />
 
         <section data-settle className={`${card} text-center md:hidden`}>
           <p className="font-serif text-3xl font-medium tracking-[-0.03em]">Связаться</p>

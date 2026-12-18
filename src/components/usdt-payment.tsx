@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { USDT_TRC20 } from "@/lib/content";
 
-export function UsdtPayment() {
+export function UsdtPayment({ column = false }: { column?: boolean }) {
   const [copied, setCopied] = useState(false);
 
   const copyAddress = async () => {
@@ -17,17 +17,23 @@ export function UsdtPayment() {
   };
 
   return (
-    <section id="payment" data-settle className="rounded-[28px] border border-white/12 bg-black/75 p-5 text-white shadow-[0_16px_50px_rgba(0,0,0,0.28)] backdrop-blur-md md:p-8">
-      <p className="text-sm text-white/70">Оплата</p>
-      <h2 className="mt-3 max-w-xl font-serif text-3xl leading-tight font-medium tracking-[-0.03em] md:text-4xl">
+    <section
+      id="payment"
+      data-settle
+      className="rounded-[28px] border border-white/12 bg-black/75 p-5 text-white shadow-[0_16px_50px_rgba(0,0,0,0.28)] backdrop-blur-md md:p-8"
+    >
+      <p className="text-sm text-[#D7BC8A]">Оплата</p>
+      <h2 className="mt-3 font-serif text-2xl leading-tight font-medium tracking-[-0.03em] lg:text-3xl">
         Оплата сессии в USDT
       </h2>
-      <p className="mt-3 max-w-2xl text-base leading-relaxed text-white/75">
+      <p className="mt-3 text-sm leading-relaxed text-white/75">
         Переводите после короткого согласования задачи в Telegram. Токен USDT
         (TRC-20). Перевод в другой сети не зачисляется.
       </p>
 
-      <div className="mt-6 flex flex-col gap-5 rounded-2xl bg-[#f4f1ea] p-4 text-[#141414] sm:flex-row sm:items-center sm:p-5">
+      <div
+        className={`mt-5 flex gap-4 rounded-2xl bg-[#f4f1ea] p-4 text-[#141414] ${column ? "flex-col" : "flex-col sm:flex-row sm:items-center sm:p-5"}`}
+      >
         <img
           src="/payment/usdt-trc20.svg"
           alt="QR-код для перевода USDT в сети Tron"
