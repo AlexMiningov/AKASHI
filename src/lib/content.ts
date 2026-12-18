@@ -86,7 +86,7 @@ export const USDT_TRC20 = {
   network: "Tron",
   token: "USDT",
   standard: "TRC-20",
-  address: "TX92PCazVDun2zQehvbhJsHUeTWRAnBXUF",
+  address: "TDsz2iomzwyrGZWXHfZDY89vosmkkYTdRj",
 } as const;
 
 export const NAV_LINKS = [
