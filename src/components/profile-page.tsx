@@ -335,28 +335,34 @@ export function ProfilePage() {
                   ) : null}
                   {item.title}
                 </span>
-                <span className="mt-1 block text-sm text-muted-foreground lg:mt-3">
-                  {item.category}
-                  {item.prices ? "" : (
-                    <>
-                      {" · "}
-                      <span className="font-medium text-[#D7BC8A]">{item.duration}</span>
-                    </>
-                  )}
-                </span>
+                {item.id === "shake" ? null : (
+                  <span className="mt-1 block text-sm text-muted-foreground lg:mt-3">
+                    {item.category}
+                    {item.prices ? "" : (
+                      <>
+                        {" · "}
+                        <span className="font-medium text-[#D7BC8A]">{item.duration}</span>
+                      </>
+                    )}
+                  </span>
+                )}
                 {item.prices ? (
                   <span className="mt-2 block space-y-1">
                     {item.prices.map((price) => (
                       <span key={price.amount} className="block text-sm leading-snug">
                         <span className="font-medium text-[#D7BC8A]">{price.amount}</span>
-                        <span className="text-muted-foreground"> · {price.detail}</span>
+                        {price.detail ? (
+                          <span className="text-muted-foreground"> · {price.detail}</span>
+                        ) : null}
                       </span>
                     ))}
                   </span>
                 ) : null}
-                <span className="mt-3 block text-base leading-relaxed text-foreground/90">
-                  {item.essence}
-                </span>
+                {item.id === "shake" ? null : (
+                  <span className="mt-3 block text-base leading-relaxed text-foreground/90">
+                    {item.essence}
+                  </span>
+                )}
                 {item.audience ? (
                   <span className="mt-2 block text-sm leading-relaxed text-muted-foreground">
                     {item.audience}
