@@ -243,15 +243,11 @@ export function ProfilePage() {
           className="cursor-brass rounded-[28px] border border-[#D7BC8A]/45 bg-black/80 p-5 shadow-[0_16px_50px_rgba(0,0,0,0.28)] md:p-10"
         >
           <p className="text-sm text-[#D7BC8A]">{SHAKE.kicker}</p>
-          <h2 className="mt-3 max-w-4xl font-serif text-[1.7rem] leading-[1.12] font-medium tracking-[-0.03em] md:text-5xl md:leading-[1.05]">
-            {SHAKE.title}
+          <h2 className="mt-3 max-w-3xl font-serif text-[1.7rem] leading-[1.15] font-medium tracking-[-0.03em] md:text-5xl md:leading-[1.08]">
+            {SHAKE.headline}
           </h2>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-foreground/90 md:text-lg">
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-foreground/90 md:text-lg">
             {SHAKE.body}
-          </p>
-          <p className="mt-4 text-sm leading-snug">
-            <span className="font-medium text-[#D7BC8A]">{SHAKE.price}</span>
-            <span className="text-muted-foreground"> · {SHAKE.priceDetail}</span>
           </p>
           <button
             type="button"
